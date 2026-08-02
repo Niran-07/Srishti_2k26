@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SRiSHTi 2K26 | Earth's Mightiest Tech Fest</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Syncopate:wght@700&family=Anton&family=Poppins:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Avengers Theme & Desktop Navigation CSS -->
+    <link rel="stylesheet" href="css/avengers-theme.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #020202;
+            --accent-red: #ff2b2b;
+            --gold: #ffbe30;
+            --cyan: #00f0ff;
+            --font-title: 'Syncopate', sans-serif;
+            --font-hud: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-head: 'Anton', sans-serif;
+            --font-pop: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body,
+        html {
+            width: 100%;
+            background: var(--bg-deep);
+            color: #f5f5f5;
+            /* Lightened for contrast */
+            font-family: var(--font-pop);
+            overflow-x: hidden;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            /* Global text shadow for readability */
+        }
+
+        /* =========================================
+           10-LAYER BACKGROUND ENGINE
+           ========================================= */
+        #layer-system {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .layer {
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.2s ease-out;
+        }
+
+        .l10-vignette {
+            z-index: 10;
+            background: radial-gradient(circle at center, transparent 30%, #000 100%);
+        }
+
+        .l9-grid {
+            z-index: 9;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0;
+        }
+
+        .l8-scanlines {
+            z-index: 8;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+            background-size: 100% 4px;
+            opacity: 0.5;
+        }
+
+        .l7-emergency {
+            z-index: 7;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 43, 43, 0.15) 0%, transparent 40%), radial-gradient(circle at 20% 80%, rgba(255, 43, 43, 0.1) 0%, transparent 40%);
+            opacity: 0;
+            animation: emergencyPulse 4s infinite alternate;
+        }
+
+        @keyframes emergencyPulse {
+            0% {
+                opacity: 0.2;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        .l6-beams {
+            z-index: 6;
+            background: conic-gradient(from 180deg at 50% 120%, transparent 120deg, rgba(255, 255, 255, 0.05) 150deg, rgba(255, 255, 255, 0.05) 210deg, transparent 240deg);
+            opacity: 0;
+            transform-origin: bottom center;
+            animation: sweepLight 15s infinite ease-in-out alternate;
+        }
+
+        @keyframes sweepLight {
+            0% {
+                transform: rotate(-30deg);
+            }
+
+            100% {
+                transform: rotate(30deg);
+            }
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        /* Hero BG — img6.jpg as requested */
+        .l1-smoke {
+            z-index: 1;
+            background-image: url('assets/avengers theme/img6.jpg');
+            background-position: center 30%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: brightness(0.65);
+            opacity: 1;
+            /* visible immediately, no loader */
+            animation: heroPan 25s infinite alternate ease-in-out;
+            transform-origin: center;
+        }
+
+        @keyframes heroPan {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                transform: scale(1.05) translate(-1%, 1%);
+            }
+        }
+
+        /* =========================================
+           SMOOTH CINEMATIC SECTION TRANSITION SYSTEM
+           ========================================= */
+        .cinematic-bg,
+        .section-bg {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #0a0a12;
+            overflow: hidden;
+        }
+
+        /* 1. Common Dark Overlay Tint (Harmonizes color palettes across sections) */
+        .cinematic-bg::before,
+        .section-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 18, 0.45);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 2. Responsive Top & Bottom Gradient Fade (Blends background images into a shared dark seam) */
+        .cinematic-bg::after,
+        .section-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(to bottom, #0a0a12 0%, transparent min(15vh, 180px), transparent calc(100% - min(15vh, 180px)), #0a0a12 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Ensure section content sits safely above gradient overlays */
+        .cinematic-bg>*,
+        .section-bg>* {
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ---- Crisp, Well-Proportioned Section Backgrounds (Updated Assets) ---- */
+
+        /* 1. Initiative / About — space.jpg */
+        #about {
+            background-image: url('assets/avengers theme/space.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 2. Workshops — img44.jpg */
+        #workshops {
+            background-image: url('assets/avengers theme/img44.jpg');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* 3. Event Arenas — avengers_bg.jpg */
+        #events {
+            background-image: url('assets/avengers theme/avengers_bg.jpg');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* 4. FAQ — img3.avif */
+        #faq {
+            background-image: url('assets/avengers theme/img3.avif');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* 5. Contacts & Sponsors — img22.jpg */
+        #contact-section {
+            background-image: url('assets/avengers theme/img22.jpg');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        /* 6. Footer & Map — img5.webp */
+        .footer {
+            background-image: url('assets/avengers theme/img5.webp');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: scroll;
+            border-top: none;
+            padding-bottom: 4vh;
+        }
+
+        /* Removed broken logo watermark animation */
+
+        .portal-sweep {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 50vw;
+            height: 100vh;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.1), rgba(255, 255, 255, 0.4), rgba(0, 240, 255, 0.1), transparent);
+            filter: blur(20px);
+            z-index: 15;
+            transform: skewX(-20deg);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        /* Loader removed as requested */
+
+        /* =========================================
+           NAVBAR
+           ========================================= */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            transition: 0.4s;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .brand {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .brand img {
+            height: 40px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+            transition: 0.3s;
+        }
+
+        .brand img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.6));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-hud);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+
+        /* =========================================
+           MAIN HERO
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px;
+            padding-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            z-index: 20;
+            opacity: 1;
+            visibility: visible;
+            background-image: url('assets/avengers theme/img6.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to bottom, transparent 0%, #020202 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title-container {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+            padding: 20px 40px;
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 15px;
+            background: linear-gradient(to bottom, #ffffff 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.6)) drop-shadow(0 0 20px rgba(0, 0, 0, 0.9));
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* Title animation removed */
+
+        /* Subtitle removed */
+
+        /* Removed blinking cursor */
+
+        /* HUD Countdown */
+        .hud-wrapper {
+            position: relative;
+            padding: 20px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .hud-wrapper::before,
+        .hud-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--cyan);
+        }
+
+        .hud-wrapper::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .hud-wrapper::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .hud-header {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-deep);
+            padding: 0 15px;
+            font-family: var(--font-hud);
+            color: var(--accent-red);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .hud-timer {
+            display: flex;
+            gap: 30px;
+        }
+
+        .hud-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .hud-val {
+            font-family: var(--font-hud);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            line-height: 1;
+            transition: 0.1s;
+        }
+
+        .hud-lbl {
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-family: var(--font-hud);
+        }
+
+        .tick-pulse {
+            animation: hudTick 0.1s ease-out;
+            text-shadow: 0 0 30px var(--accent-red), 0 0 50px #fff !important;
+            color: var(--accent-red);
+        }
+
+        @keyframes hudTick {
+            0% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .btn-stark {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 40px;
+            font-family: var(--font-hud);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 3px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-stark::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            background: conic-gradient(from 0deg, transparent 70%, var(--gold) 80%, var(--accent-red) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .btn-stark-inner {
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            width: calc(100% - 2px);
+            height: calc(100% - 2px);
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(5, 5, 5, 0.9));
+            z-index: -1;
+        }
+
+        .btn-stark:hover {
+            transform: scale(0.95);
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 190, 48, 0.5);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-stark:hover::before {
+            opacity: 1;
+            animation: borderTrace 2s linear infinite;
+        }
+
+        @keyframes borderTrace {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================================
+           CONTENT SECTIONS (Cinematic Styled)
+           ========================================= */
+        .content-section {
+            position: relative;
+            z-index: 10;
+            padding: 50px 20px;
+            background: transparent;
+            border-top: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-tag {
+            display: none;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 4rem;
+            letter-spacing: 4px;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Dossier (About) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .about-text .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            filter: grayscale(50%);
+            transition: 0.5s;
+        }
+
+        .about-img:hover {
+            filter: grayscale(0%);
+            border-color: var(--accent-red);
+            box-shadow: 0 30px 60px rgba(255, 43, 43, 0.3);
+        }
+
+        /* Glass Cards (Workshops/Events) — slightly reduced card size */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 240, 255, 0.05);
+            border-color: var(--cyan);
+            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(255, 43, 43, 0.5);
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+            filter: grayscale(60%) contrast(120%);
+        }
+
+        .glass-card:hover .card-img-container img {
+            transform: scale(1.1);
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+
+        .card-btn {
+            font-family: var(--font-hud);
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover .card-btn {
+            color: var(--cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 20px;
+            cursor: pointer;
+            border-left: 4px solid var(--gold);
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-question {
+            padding: 25px;
+            font-family: var(--font-hud);
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.5s;
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        .faq-item.active {
+            background: rgba(0, 240, 255, 0.05);
+            border-left-color: var(--cyan);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px;
+            max-height: 300px;
+        }
+
+        /* Contacts & Sponsors */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.02);
+            transition: 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card:hover {
+            border-top-color: var(--accent-red);
+            background: rgba(255, 43, 43, 0.05);
+        }
+
+        .contact-card h4 {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-card a {
+            font-family: var(--font-hud);
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .sponsors-flex {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sponsors-flex img {
+            height: 90px;
+            filter: grayscale(100%) brightness(150%);
+            opacity: 0.6;
+            transition: 0.4s;
+        }
+
+        .sponsors-flex img:hover {
+            filter: grayscale(0%) brightness(100%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Footer Map - Remove dark gradient overlay from top of map */
+        .footer::before,
+        .footer::after {
+            display: none !important;
+        }
+
+        .footer {
+            background-color: #030712;
+            border-top: none;
+            padding-bottom: 4vh;
+        }
+
+        .footer>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-map {
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            filter: invert(90%) hue-rotate(180deg) contrast(1.3) opacity(0.95);
+        }
+
+        .footer-content {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: #666;
+            margin: 0 15px;
+            text-decoration: none;
+            font-family: var(--font-hud);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .desktop-only {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body data-avengers-theme>
+
+    <!-- Loader removed as requested -->
+
+    <!-- 10-Layer Engine -->
+    <div id="layer-system">
+        <div class="layer l1-smoke" data-speed="0.05"></div>
+        <canvas id="particle-canvas" class="layer" data-speed="0.1"></canvas>
+        <div class="layer l6-beams" data-speed="0.02"></div>
+        <div class="layer l7-emergency"></div>
+        <div class="layer l8-scanlines"></div>
+        <div class="layer l9-grid" data-speed="0.15"></div>
+        <div class="layer l10-vignette"></div>
+    </div>
+
+    <div class="portal-sweep" id="sweep"></div>
+
+    <!-- Desktop Navigation (visible ≥993px) -->
+    <nav class="avng-desktop-nav" id="navbar" data-active="home">
+        <div class="avng-desktop-nav__logos">
+            <a href="https://www.psgtech.edu/" target="_blank"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
+            <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
+            <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png"
+                    alt="IEEE SC Logo" /></a>
+        </div>
+        <ul class="avng-desktop-nav__links">
+            <li><a href="home.html" data-nav-id="home" class="avng-nav-active">Home</a></li>
+            <li><a href="event.html" data-nav-id="events">Events</a></li>
+            <li><a href="workshop.html#workshop" data-nav-id="workshop">Workshop</a></li>
+            <li><a href="workshop.html#paperpresentation" data-nav-id="paperpresentation">Paper Presentation</a></li>
+            <li><a href="workshop.html#flagship" data-nav-id="flagship">Flagship</a></li>
+            <li><a href="#contact" data-nav-id="contact">Contact</a></li>
+            <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap" target="_blank">Campus Map</a></li>
+        </ul>
+        <div class="avng-desktop-nav__register">
+            <a href="register.html">Register Now</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation (visible ≤992px) -->
+    <header>
+        <nav class="ave-nav">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 22V8"></path>
+                    <path d="M8 12l4-4 4 4"></path>
+                </svg>
+            </div>
+            <p class="menu-text">MENU</p>
+            <button class="ave-hamburger" aria-label="Toggle menu" id="aveMenuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Hero -->
+    <section class="hero" id="home">
+        <div class="hero-title-container">
+            <h1 class="hero-title" id="srishti-text">SRISHTI 2K26</h1>
+        </div>
+
+        <div class="hud-wrapper">
+            <div class="hud-header">MISSION TIMER</div>
+            <div class="hud-timer">
+                <div class="hud-box">
+                    <div class="hud-val" id="t-days">00</div>
+                    <div class="hud-lbl">DAYS</div>
+                </div>
+                <div class="hud-box">
+                    <div class="hud-val" id="t-hours">00</div>
+                    <div class="hud-lbl">HOURS</div>
+                </div>
+                <div class="hud-box">
+                    <div class="hud-val" id="t-mins">00</div>
+                    <div class="hud-lbl">MINS</div>
+                </div>
+                <div class="hud-box">
+                    <div class="hud-val" id="t-secs">00</div>
+                    <div class="hud-lbl">SECS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <a href="#about" class="btn-stark" data-sfx="hover">
+                <div class="btn-stark-inner"></div> ACCESS DOSSIER
+            </a>
+            <a href="register.html" class="btn-stark" data-sfx="hover" style="color: var(--accent-red);">
+                <div class="btn-stark-inner"></div> ASSEMBLE NOW
+            </a>
+        </div>
+
+
+    </section>
+
+    <!-- Content Wrapper starts here (scrollable, semi-transparent) -->
+
+    <!-- About -->
+    <section class="content-section cinematic-bg" id="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">THE INITIATIVE</h2>
+            </div>
+            <div class="about-grid">
+                <div data-aos="fade-right">
+                    <p class="about-text">
+                        <span class="highlight">IEEE SC 12951</span> at PSG College of Technology was initiated in <span
+                            class="highlight">1977</span>. It was established to engage engineering visionaries in
+                        research and pioneer high-impact ideas.
+                    </p>
+                    <p class="about-text">
+                        PSG Tech has consistently set benchmark standards in engineering excellence and is among the
+                        <span class="highlight">first premier institutions</span> in the nation to host an active IEEE
+                        Student Branch. The chapter actively organizes top-tier national technical symposiums year after
+                        year, driving the largest technical community at PSG Tech.
+                    </p>
+                </div>
+                <div data-aos="fade-left">
+                    <img src="assets/psg.webp" alt="PSG Tech" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshops -->
+    <section class="content-section cinematic-bg" id="workshops">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">HANDS-ON WORKSHOPS</h2>
+            </div>
+            <div class="grid-3">
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="100"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/AI_on_the_edge.jpg" alt="AI"></div>
+                    <div class="card-content">
+                        <h3>AI ON THE EDGE</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="200"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/IOT.jpg" alt="IoT"></div>
+                    <div class="card-content">
+                        <h3>INTERNET OF THINGS (IoT)</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="300"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/PLC%26SCADA.jpeg" alt="PLC"></div>
+                    <div class="card-content">
+                        <h3>PLC & SCADA</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="400"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/Prompt_Engineering.jpeg" alt="Prompt">
+                    </div>
+                    <div class="card-content">
+                        <h3>PROMPT ENGINEERING</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="500"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/NanoVerse.jpeg" alt="NanoVerse"></div>
+                    <div class="card-content">
+                        <h3>NANOVERSE</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="600"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img src="assets/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB"></div>
+                    <div class="card-content">
+                        <h3>MATLAB XPLORE</h3>
+                        <span class="card-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Arenas -->
+    <section class="content-section cinematic-bg" id="events">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">EXPLORE EVENT ARENAS</h2>
+            </div>
+            <div class="grid-3">
+                <a href="event.html#tech-events" class="glass-card" data-aos="fade-up" data-aos-delay="100"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img
+                            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&crop=center"
+                            alt="Tech"></div>
+                    <div class="card-content">
+                        <h3>TECHNICAL ARENA</h3>
+                        <p>High-stakes algorithmic & hardware challenges</p>
+                        <span class="card-btn">ENTER ARENA ❯</span>
+                    </div>
+                </a>
+                <a href="event.html#nontech-events" class="glass-card" data-aos="fade-up" data-aos-delay="200"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img
+                            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center"
+                            alt="NonTech"></div>
+                    <div class="card-content">
+                        <h3>NON-TECHNICAL ARENA</h3>
+                        <p>Strategic puzzles, banter, and creative ops</p>
+                        <span class="card-btn">ENTER ARENA ❯</span>
+                    </div>
+                </a>
+                <a href="event.html" class="glass-card" data-aos="fade-up" data-aos-delay="300"
+                    style="text-decoration:none;">
+                    <div class="card-img-container"><img
+                            src="https://media.istockphoto.com/id/1316805164/photo/woman-play-3d-vr-game.webp?a=1&b=1&s=612x612&w=0&k=20&c=TLzAu-7ujfIqLBteUOkmVW9-JYY2TZgLDwk1bV0DQ24="
+                            alt="Gaming"></div>
+                    <div class="card-content">
+                        <h3>GAMING ARENA</h3>
+                        <p>Esports showdowns & intense VR battlegrounds</p>
+                        <span class="card-btn">ENTER ARENA ❯</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section cinematic-bg" id="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+            <div class="glass-panel" data-aos="fade-up">
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question"><span>Do I need prior technical knowledge for events and
+                            workshops?</span><span>+</span></div>
+                    <div class="faq-answer">Not at all. Bring your enthusiasm and drive — all foundational skills and
+                        guidance will be provided!</div>
+                </div>
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question"><span>Can we form inter-college teams?</span><span>+</span></div>
+                    <div class="faq-answer">Yes, absolutely! Teams can consist of members across different engineering
+                        colleges and departments.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question"><span>What are the general registration fees?</span><span>+</span>
+                    </div>
+                    <div class="faq-answer">General registration is ₹200 for PSG Tech students and ₹250 for external
+                        delegates.</div>
+                </div>
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question"><span>Do workshops require a separate registration
+                            pass?</span><span>+</span></div>
+                    <div class="faq-answer">Yes. Each workshop has dedicated enrollment, and you can register directly
+                        without general entry tickets.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts & Sponsors (Single Combined Section with img22.jpg) -->
+    <section class="content-section cinematic-bg" id="contact-section">
+        <div class="container">
+            <div class="section-header" id="contact" data-aos="fade-up">
+                <h2 class="section-title">CONTACTS</h2>
+            </div>
+            <div class="contact-grid" data-aos="fade-up">
+                <div class="contact-card">
+                    <h4>Arya T - 22D206</h4><a href="tel:9080242324">+91 90802 42324</a>
+                </div>
+                <div class="contact-card">
+                    <h4>Dileep Kumar E - 23E902</h4><a href="tel:8838602832">+91 88386 02832</a>
+                </div>
+                <div class="contact-card">
+                    <h4>Tejaswini K - 22D248</h4><a href="tel:7676690680">+91 76766 90680</a>
+                </div>
+                <div class="contact-card">
+                    <h4>P Sadhikaa Sree - 22R228</h4><a href="tel:9384055070">+91 93840 55070</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 35px; margin-bottom: 20px;" data-aos="fade-up">
+                <h2 class="section-title">SPONSORS</h2>
+            </div>
+            <div class="sponsors-flex" style="margin-top: 15px;" data-aos="fade-up">
+                <img src="sponsors/1.jpeg" alt="Sponsor">
+                <img src="sponsors/2.jpeg" alt="Sponsor">
+                <img src="sponsors/3.jpeg" alt="Sponsor">
+                <img src="sponsors/4.jpeg" alt="Sponsor">
+                <img src="sponsors/6.jpeg" alt="Sponsor">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Hulk) -->
+    <footer class="footer cinematic-bg">
+        <div class="footer-map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7771.192506841461!2d77.00024787500976!3d11.024254389139978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8582f1435fa59%3A0x137d95bfd8909293!2sPSG%20College%20Of%20Technology!5e1!3m2!1sen!2sin!4v1751117995355!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="footer-content">
+
+            <p style="color: #444; font-size: 0.9rem;">&copy; IEEE SC 12951 | PSG College of Technology. Earth's
+                Mightiest Tech Fest SRiSHTi 2K26.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true, offset: 50 });
+
+        function toggleFAQ(el) {
+            document.querySelectorAll('.faq-item').forEach(item => { if (item !== el) item.classList.remove('active'); });
+            el.classList.toggle('active');
+        }
+
+        /* Particles */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height; let particles = [];
+        function initCanvas() {
+            width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2, dx: (Math.random() - 0.5) * 0.5, dy: (Math.random() - 0.5) * -1 - 0.5, c: Math.random() > 0.8 ? '#ff2b2b' : '#ffbe30', a: Math.random() });
+            }
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.x += p.dx; p.y += p.dy;
+                if (p.y < 0) { p.y = height; p.x = Math.random() * width; }
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.globalAlpha = p.a; ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        window.addEventListener('resize', initCanvas); initCanvas(); animateParticles();
+
+        /* Parallax */
+        const layers = document.querySelectorAll('.layer');
+        let targetX = 0, targetY = 0; let currentX = 0, currentY = 0;
+        window.addEventListener('mousemove', (e) => { targetX = (e.clientX - window.innerWidth / 2) * 0.05; targetY = (e.clientY - window.innerHeight / 2) * 0.05; });
+        function renderParallax() {
+            currentX += (targetX - currentX) * 0.1; currentY += (targetY - currentY) * 0.1;
+            layers.forEach(layer => {
+                const speed = layer.getAttribute('data-speed') || 0;
+                if (speed) { layer.style.transform = `translate3d(${currentX * parseFloat(speed)}px, ${currentY * parseFloat(speed)}px, 0) scale(1.1)`; }
+            });
+            requestAnimationFrame(renderParallax);
+        }
+        renderParallax();
+
+        /* HUD Countdown */
+        let lastSec = -1;
+        function updateHUD() {
+            const diff = new Date("October 11, 2025 09:00:00").getTime() - new Date().getTime();
+            if (diff <= 0) return;
+            const d = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            const m = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+            const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            document.getElementById("t-days").textContent = d; document.getElementById("t-hours").textContent = h; document.getElementById("t-mins").textContent = m;
+            if (s !== lastSec) {
+                const sEl = document.getElementById("t-secs"); sEl.textContent = s;
+                sEl.classList.remove('tick-pulse'); void sEl.offsetWidth; sEl.classList.add('tick-pulse'); lastSec = s;
+            }
+        }
+        setInterval(updateHUD, 1000); updateHUD();
+
+        /* Typewriter */
+        /* const textTarget = "IEEE SC 12951 // EARTH'S MIGHTIEST TECH FEST"; const typeEl = document.getElementById('typewriter');
+         function runTypewriter() {
+             let i = 0; typeEl.innerHTML = "";
+             const interval = setInterval(() => {
+                 if (Math.random() > 0.8 && i < textTarget.length - 2) {
+                     const chars = "!@#$%^&*"; typeEl.innerHTML = textTarget.substring(0, i) + chars[Math.floor(Math.random() * chars.length)];
+                 } else { typeEl.innerHTML = textTarget.substring(0, i + 1); i++; }
+                 if (i >= textTarget.length) clearInterval(interval);
+             }, 50);
+         }*/
+
+        /* GSAP — No loader, reveal hero immediately on load */
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to(".l7-emergency", { opacity: 1, duration: 1 })
+                .to(".l9-grid", { opacity: 0.4, duration: 1 }, "-=0.5")
+                .to("#particle-canvas", { opacity: 1, duration: 1 }, "-=0.5")
+                .to(".l6-beams", { opacity: 0.5, duration: 1 }, "-=1")
+                .to("#sweep", { x: "250vw", opacity: 1, duration: 1.5, ease: "power4.inOut" }, "-=0.5")
+
+                // Reveal Nav
+                .set("#navbar", { visibility: "visible" })
+                .to("#navbar", { opacity: 1, duration: 0.8 }, "-=1.0")
+
+                // Reveal Hero
+                .set(".hero", { visibility: "visible" })
+                .to(".hero", { opacity: 1, duration: 0 }, "-=0.8")
+                .fromTo("#srishti-text", { scale: 2.5, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "bounce.out" }, "-=0.8")
+                .fromTo(".hud-wrapper", { y: -40, opacity: 0, rotationX: 90 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.9, ease: "back.out(1.7)" }, "-=0.2")
+                .fromTo(".btn-stark", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: "power2.out" }, "-=0.5");
+
+            setInterval(() => { gsap.fromTo("#sweep", { x: "-100vw", opacity: 0 }, { x: "250vw", opacity: 1, duration: 2, ease: "power2.inOut" }); }, 15000);
+        });
+    </script>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="ave-menu-overlay" id="aveMenu" aria-hidden="true">
+        <div class="ave-menu-card" role="dialog" aria-label="Navigation menu">
+            <button class="ave-menu-close" id="aveMenuClose" aria-label="Close menu">&times;</button>
+            <nav class="ave-menu-list">
+                <a href="register.html">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        </svg>
+                    </span>Register
+                </a>
+                <a href="home.html" class="active">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </span>Home
+                </a>
+                <a href="event.html">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </span>Events
+                </a>
+                <a href="workshop.html#workshop">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </span>Workshop
+                </a>
+                <a href="workshop.html#paperpresentation">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                    </span>Paper Presentation
+                </a>
+                <a href="workshop.html#flagship">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="13 17 18 12 13 7" />
+                            <polyline points="6 17 11 12 6 7" />
+                        </svg>
+                    </span>Flagship
+                </a>
+                <a href="#contact">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </span>Contact
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script src="js/desktop-nav.js"></script>
+    <script src="js/avengers-interactions.js"></script>
+</body>
+
+</html>
