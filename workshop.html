@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -23,7 +23,7 @@
     <script src="js/jquery.min.js"></script>
     <script src="js/gianniAccordian.min.js"></script>
     <script src="js/app.js"></script>
-    
+
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
@@ -31,7 +31,7 @@
         $(document).ready(function () {
             // Initialize nav
             SrishtiApp.Nav.updateUserNavLink();
-            
+
             $("#btn_1").click(function () { registerWorkshop("AI ON THE EDGE"); });
             $("#btn_2").click(function () { registerWorkshop("INTERNET OF THINGS"); });
             $("#btn_3").click(function () { registerWorkshop("HANDS ON PLC AND SCADA"); });
@@ -41,13 +41,13 @@
             $("#btn_7").click(function () { registerWorkshop("EDIT SMARTER WITH ADOBE"); });
             $("#btn_9").click(function () { registerWorkshop("DATA MASTERY WITH EXCEL & POWER BI"); });
             $("#btn_10").click(function () { registerWorkshop("CODE THE WEB"); });
-            
+
             $("#btn_11").click(function () { registerPaperpres("ORBITRONIX"); });
             $("#btn_12").click(function () { registerPaperpres("SUSTAINOVATE"); });
             $("#btn_13").click(function () { registerPaperpres("INTELLISENSEX"); });
             $("#btn_14").click(function () { registerPaperpres("NEURONICHE"); });
             $("#btn_15").click(function () { registerPaperpres("RIPPLE ROOM"); });
-            
+
             $("#btn_16").click(function () { registerflag("CHROMA RUSH"); });
             $("#btn_17").click(function () { registerflag("BOT BATTLE ARENA"); });
             $("#btn_18").click(function () { registerflag("FZERO PROTOCOL"); });
@@ -57,7 +57,7 @@
 
         function wsfees(wsname) {
             alert("Redirecting to payment gateway for " + wsname + "...");
-            setTimeout(function() {
+            setTimeout(function () {
                 SrishtiApp.Reg.payWorkshopFee(wsname);
                 window.location.href = "payconfirm.html";
             }, 1000);
@@ -103,7 +103,7 @@
 
         function generalfee() {
             alert("Redirecting to payment gateway for General Fee...");
-            setTimeout(function() {
+            setTimeout(function () {
                 SrishtiApp.Auth.payGeneralFee();
                 window.location.href = "payconfirm.html";
             }, 1000);
@@ -142,10 +142,25 @@
         }
 
         @keyframes marvelLogoAnim {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
-            20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
         }
 
         .avng-hero-banner {
@@ -167,15 +182,19 @@
         .avng-hero-paper::after,
         .avng-hero-flagship::before,
         .avng-hero-flagship::after,
-        .hero-circle, .hero-ring, .arc-reactor, .shield-bg, .hero-overlay,
-        .avng-hero-banner > svg,
+        .hero-circle,
+        .hero-ring,
+        .arc-reactor,
+        .shield-bg,
+        .hero-overlay,
+        .avng-hero-banner>svg,
         .avng-hero-banner__icon,
         .avng-infinity-strip {
             display: none !important;
             background-image: none !important;
             opacity: 0 !important;
         }
-        
+
         .avng-hero-banner__title,
         .avng-hero-banner__tagline {
             position: relative;
@@ -210,8 +229,15 @@
         }
 
         @keyframes marvelHeroIn {
-            from { opacity: 0; transform: translate(-50%, calc(-50% + 15px)) scale(0.95); }
-            to { opacity: var(--marvel-opacity, 0.22); transform: translate(-50%, -50%) scale(1); }
+            from {
+                opacity: 0;
+                transform: translate(-50%, calc(-50% + 15px)) scale(0.95);
+            }
+
+            to {
+                opacity: var(--marvel-opacity, 0.22);
+                transform: translate(-50%, -50%) scale(1);
+            }
         }
 
         .marvel-hero-bg.marvel-ironman {
@@ -236,6 +262,7 @@
         }
     </style>
 </head>
+
 <body data-avengers-theme>
 
     <!-- Avengers Loading Screen -->
@@ -279,30 +306,32 @@
 
     <!-- Desktop Navigation (visible ≥993px) -->
     <nav class="avng-desktop-nav" data-active="workshop">
-      <div class="avng-desktop-nav__logos">
-        <a href="https://www.psgtech.edu/"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
-        <a href="https://www.ieee.org/"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
-        <a href="https://www.psgtech.edu/dept/ece/ieee/"><img src="assets/ieee_logo_sc.png" alt="IEEE SC Logo" /></a>
-      </div>
-      <ul class="avng-desktop-nav__links">
-        <li><a href="home.html" data-nav-id="home">Home</a></li>
-        <li><a href="event.html" data-nav-id="events">Events</a></li>
-        <li><a href="#workshop" data-nav-id="workshop">Workshop</a></li>
-        <li><a href="#paperpresentation" data-nav-id="paperpresentation">Paper Presentation</a></li>
-        <li><a href="#flagship" data-nav-id="flagship">Flagship</a></li>
-        <li><a href="home.html#contact" data-nav-id="contact">Contact</a></li>
-        <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap">Campus Map</a></li>
-      </ul>
-      <div class="avng-desktop-nav__register">
-        <a href="signup.html">Register Now</a>
-      </div>
+        <div class="avng-desktop-nav__logos">
+            <a href="https://www.psgtech.edu/"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
+            <a href="https://www.ieee.org/"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
+            <a href="https://www.psgtech.edu/dept/ece/ieee/"><img src="assets/ieee_logo_sc.png"
+                    alt="IEEE SC Logo" /></a>
+        </div>
+        <ul class="avng-desktop-nav__links">
+            <li><a href="home.html" data-nav-id="home">Home</a></li>
+            <li><a href="event.html" data-nav-id="events">Events</a></li>
+            <li><a href="#workshop" data-nav-id="workshop">Workshop</a></li>
+            <li><a href="#paperpresentation" data-nav-id="paperpresentation">Paper Presentation</a></li>
+            <li><a href="#flagship" data-nav-id="flagship">Flagship</a></li>
+            <li><a href="home.html#contact" data-nav-id="contact">Contact</a></li>
+            <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap">Campus Map</a></li>
+        </ul>
+        <div class="avng-desktop-nav__register">
+            <a href="register.html">Register Now</a>
+        </div>
     </nav>
 
     <!-- Mobile Navigation (visible ≤992px) -->
     <header>
         <nav class="ave-nav">
             <div class="logo-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <path d="M12 22V8"></path>
                     <path d="M8 12l4-4 4 4"></path>
@@ -333,7 +362,8 @@
             <section id="workshop" class="workshop">
                 <!-- Avengers Hero Banner: Iron Man / Workshops -->
                 <div class="avng-hero-banner avng-hero-workshop">
-                    <img src="assets/marvel/ironman.png" class="marvel-hero-bg marvel-ironman" alt="Iron Man" loading="lazy">
+                    <img src="assets/marvel/ironman.png" class="marvel-hero-bg marvel-ironman" alt="Iron Man"
+                        loading="lazy">
                     <h1 class="avng-hero-banner__title">WORKSHOPS</h1>
                     <p class="avng-hero-banner__tagline">Forge your skills &bull; Power your future</p>
                 </div>
@@ -352,17 +382,31 @@
                                     <h2 class="avng-card-title">AI ON THE EDGE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/AI_on_the_edge.jpg" alt="AI ON THE EDGE">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/AI_on_the_edge.jpg" alt="AI ON THE EDGE Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/AI_on_the_edge.jpg"
+                                            alt="AI ON THE EDGE">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/AI_on_the_edge.jpg"
+                                            alt="AI ON THE EDGE Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Kickstart your journey into Edge Artificial Intelligence with our immersive workshop. Explore AI, ML, and Edge Computing essentials.</p>
+                                        <p class="avng-card-desc">Kickstart your journey into Edge Artificial
+                                            Intelligence with our immersive workshop. Explore AI, ML, and Edge Computing
+                                            essentials.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">INTERMEDIATE</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">FULL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">AI COMPLEX</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">HANDS-ON</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">INTERMEDIATE</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">AI COMPLEX</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">HANDS-ON</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -372,17 +416,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Kickstart your journey into Edge Artificial Intelligence with our immersive workshop. Explore AI, ML, and Edge Computing essentials, hands-on model deployment, and real-time inference on edge devices.</p>
+                                        <p>Kickstart your journey into Edge Artificial Intelligence with our immersive
+                                            workshop. Explore AI, ML, and Edge Computing essentials, hands-on model
+                                            deployment, and real-time inference on edge devices.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">LEVEL: <strong>INTERMEDIATE</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY (9 AM - 5 PM)</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>AI COMPLEX / Y201</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP & CHARGER</strong></div>
+                                            <div class="avng-dossier-meta-cell">LEVEL: <strong>INTERMEDIATE</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY (9 AM - 5
+                                                    PM)</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>AI COMPLEX /
+                                                    Y201</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP &
+                                                    CHARGER</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                         <h4 class="avng-dossier-section-title">GENERAL PROTOCOLS</h4>
@@ -412,17 +464,31 @@
                                     <h2 class="avng-card-title">INTERNET OF THINGS (IoT)</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/IOT.jpg" alt="IOT">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/IOT.jpg" alt="IOT Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/IOT.jpg"
+                                            alt="IOT">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/IOT.jpg"
+                                            alt="IOT Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Build smart. Think connected. Learn to create and control real-time devices using IoT hardware, sensors, and cloud Platforms.</p>
+                                        <p class="avng-card-desc">Build smart. Think connected. Learn to create and
+                                            control real-time devices using IoT hardware, sensors, and cloud Platforms.
+                                        </p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">BEGINNER</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">4 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">IOT LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">HARDWARE LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">BEGINNER</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">4 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">IOT LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">HARDWARE LAB</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -432,17 +498,23 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Build smart. Think connected. Learn to create and control real-time devices using IoT hardware, microcontrollers, sensors, MQTT protocols, and cloud platforms.</p>
+                                        <p>Build smart. Think connected. Learn to create and control real-time devices
+                                            using IoT hardware, microcontrollers, sensors, MQTT protocols, and cloud
+                                            platforms.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>BEGINNER</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>4 HOURS</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>IOT LAB / Y202</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP REQUIRED</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>IOT LAB / Y202</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP
+                                                    REQUIRED</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                         <h4 class="avng-dossier-section-title">GENERAL PROTOCOLS</h4>
@@ -471,17 +543,30 @@
                                     <h2 class="avng-card-title">PLC & SCADA CONTROL SYSTEMS</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/PLC&SCADA.jpeg" alt="PLC & SCADA">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/PLC&SCADA.jpeg" alt="PLC & SCADA Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/PLC&SCADA.jpeg"
+                                            alt="PLC & SCADA">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/PLC&SCADA.jpeg"
+                                            alt="PLC & SCADA Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Dive into industrial automation with our workshop—explore technologies driving smart manufacturing and control.</p>
+                                        <p class="avng-card-desc">Dive into industrial automation with our
+                                            workshop—explore technologies driving smart manufacturing and control.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">ADVANCED</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">FULL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">AUTOMATION LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">INDUSTRIAL</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">ADVANCED</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">AUTOMATION LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">INDUSTRIAL</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -491,17 +576,24 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Dive into industrial automation with our specialized PLC & SCADA workshop. Master ladder logic programming, HMI screen design, and SCADA monitoring for smart industrial facilities.</p>
+                                        <p>Dive into industrial automation with our specialized PLC & SCADA workshop.
+                                            Master ladder logic programming, HMI screen design, and SCADA monitoring for
+                                            smart industrial facilities.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>ADVANCED</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>AUTOMATION LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>BASIC CIRCUITS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>AUTOMATION LAB</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>BASIC
+                                                    CIRCUITS</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                         <h4 class="avng-dossier-section-title">GENERAL PROTOCOLS</h4>
@@ -529,17 +621,30 @@
                                     <h2 class="avng-card-title">MASTERING GENAI WITH PROMPT ENGINEERING</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Prompt_Engineering.jpeg" alt="GENAI">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Prompt_Engineering.jpeg" alt="GENAI Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Prompt_Engineering.jpeg"
+                                            alt="GENAI">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Prompt_Engineering.jpeg"
+                                            alt="GENAI Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Think smarter, not harder. Learn prompt design, LLM orchestration, and practical generative AI skills.</p>
+                                        <p class="avng-card-desc">Think smarter, not harder. Learn prompt design, LLM
+                                            orchestration, and practical generative AI skills.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">ALL LEVELS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">3 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">SEMINAR HALL A</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">AI STUDIO</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">ALL LEVELS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">3 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">SEMINAR HALL A</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">AI STUDIO</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -549,17 +654,23 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Think smarter, not harder. Master generative AI tools, prompt design, chain-of-thought techniques, and API integration for modern development workflows.</p>
+                                        <p>Think smarter, not harder. Master generative AI tools, prompt design,
+                                            chain-of-thought techniques, and API integration for modern development
+                                            workflows.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>ALL LEVELS</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>3 HOURS</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>SEMINAR HALL A</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP REQUIRED</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>SEMINAR HALL A</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP
+                                                    REQUIRED</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                         <h4 class="avng-dossier-section-title">GENERAL PROTOCOLS</h4>
@@ -587,17 +698,30 @@
                                     <h2 class="avng-card-title">NANOVERSE: ENGINEERING THE FUTURE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/NanoVerse.jpeg" alt="NanoVerse">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/NanoVerse.jpeg" alt="NanoVerse Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/NanoVerse.jpeg"
+                                            alt="NanoVerse">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/NanoVerse.jpeg"
+                                            alt="NanoVerse Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Exploring Nanoscale Materials and Devices Driving the Next Era of Engineering and Technology.</p>
+                                        <p class="avng-card-desc">Exploring Nanoscale Materials and Devices Driving the
+                                            Next Era of Engineering and Technology.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">ADVANCED</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">4 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">NANO TECH LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">RESEARCH</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">ADVANCED</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">4 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">NANO TECH LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">RESEARCH</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -607,17 +731,23 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Explore nanoscale materials, quantum dots, carbon nanotubes, and nano-electronic devices driving the next frontier of engineering and medical technology.</p>
+                                        <p>Explore nanoscale materials, quantum dots, carbon nanotubes, and
+                                            nano-electronic devices driving the next frontier of engineering and medical
+                                            technology.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>ADVANCED</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>4 HOURS</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>NANO TECH LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>NONE</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>NANO TECH LAB</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>NONE</strong>
+                                            </div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                     </div>
@@ -640,17 +770,30 @@
                                     <h2 class="avng-card-title">MATLAB XPLORE: LEARN, APPLY, ACHIEVE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/MATLAB_Xplore.jpeg"
+                                            alt="MATLAB">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/MATLAB_Xplore.jpeg"
+                                            alt="MATLAB Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Unlock the potential of MATLAB for modeling, simulation, and data analysis. Learn by doing real-world projects.</p>
+                                        <p class="avng-card-desc">Unlock the potential of MATLAB for modeling,
+                                            simulation, and data analysis. Learn by doing real-world projects.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">INTERMEDIATE</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">3.5 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">CAD/CAM LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">SIMULATION</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">INTERMEDIATE</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">3.5 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">CAD/CAM LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">SIMULATION</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -660,17 +803,24 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Unlock the computational power of MATLAB & Simulink for engineering modeling, signal processing, and control system design.</p>
+                                        <p>Unlock the computational power of MATLAB & Simulink for engineering modeling,
+                                            signal processing, and control system design.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">LEVEL: <strong>INTERMEDIATE</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>3.5 HOURS</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>CAD/CAM LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP REQUIRED</strong></div>
+                                            <div class="avng-dossier-meta-cell">LEVEL: <strong>INTERMEDIATE</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>3.5 HOURS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>CAD/CAM LAB</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP
+                                                    REQUIRED</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                     </div>
@@ -693,17 +843,30 @@
                                     <h2 class="avng-card-title">EDIT SMARTER WITH ADOBE: DIGITAL MEDIA</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Edit_Smarter_with_Adobe.jpeg" alt="ADOBE">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Edit_Smarter_with_Adobe.jpeg" alt="ADOBE Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Edit_Smarter_with_Adobe.jpeg"
+                                            alt="ADOBE">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/Edit_Smarter_with_Adobe.jpeg"
+                                            alt="ADOBE Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">From design to motion, master it all! Build stunning visuals and dynamic video edits with Adobe Suite.</p>
+                                        <p class="avng-card-desc">From design to motion, master it all! Build stunning
+                                            visuals and dynamic video edits with Adobe Suite.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">CREATIVE</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">3 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">MEDIA LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">STUDIO</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">CREATIVE</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">3 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">MEDIA LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">STUDIO</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -713,17 +876,21 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Master Adobe Premiere Pro & After Effects workflow for graphic design, motion graphics, audio sync, and cinematic editing.</p>
+                                        <p>Master Adobe Premiere Pro & After Effects workflow for graphic design, motion
+                                            graphics, audio sync, and cinematic editing.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>CREATIVE</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>3 HOURS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>MEDIA LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP WITH ADOBE SUITE</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>LAPTOP WITH ADOBE
+                                                    SUITE</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                     </div>
@@ -746,17 +913,30 @@
                                     <h2 class="avng-card-title">DATA MASTERY WITH EXCEL & POWER BI</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/excel.jpeg" alt="EXCEL">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/excel.jpeg" alt="EXCEL Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/excel.jpeg"
+                                            alt="EXCEL">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/excel.jpeg"
+                                            alt="EXCEL Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Unlock data power with our Excel & Power BI workshop—transform raw numbers into smart business insights.</p>
+                                        <p class="avng-card-desc">Unlock data power with our Excel & Power BI
+                                            workshop—transform raw numbers into smart business insights.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">ANALYTICS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">3 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">DATA LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">BUSINESS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">ANALYTICS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">3 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">DATA LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">BUSINESS</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -766,17 +946,21 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Transform raw business numbers into automated interactive dashboards and data models using Excel Power Query and Microsoft Power BI.</p>
+                                        <p>Transform raw business numbers into automated interactive dashboards and data
+                                            models using Excel Power Query and Microsoft Power BI.</p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>ANALYTICS</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>3 HOURS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>DATA LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>MS EXCEL INSTALLED</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>MS EXCEL
+                                                    INSTALLED</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                     </div>
@@ -799,17 +983,30 @@
                                     <h2 class="avng-card-title">CODE THE WEB: JAVASCRIPT & REACT</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">WORKSHOP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg" alt="WEBDEV">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg" alt="WEBDEV Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg"
+                                            alt="WEBDEV">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg"
+                                            alt="WEBDEV Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">A hands-on journey through modern web development with JavaScript and React to build dynamic web applications.</p>
+                                        <p class="avng-card-desc">A hands-on journey through modern web development with
+                                            JavaScript and React to build dynamic web applications.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>LEVEL: <strong class="avng-meta-val">DEVELOPER</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">FULL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">WEB LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TYPE: <strong class="avng-meta-val">FULL-STACK</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">DEVELOPER</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">WEB LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">FULL-STACK</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -819,17 +1016,95 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
-                                        <ion-icon name="hardware-chip-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>A hands-on bootcamp building dynamic frontend applications with modern JavaScript ES6+, React components, state management, and API integration.</p>
+                                        <p>A hands-on bootcamp building dynamic frontend applications with modern
+                                            JavaScript ES6+, React components, state management, and API integration.
+                                        </p>
                                         <div class="avng-dossier-meta-grid">
                                             <div class="avng-dossier-meta-cell">LEVEL: <strong>DEVELOPER</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong>
+                                            </div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>WEB LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>NODE.JS & VS CODE</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>NODE.JS & VS
+                                                    CODE</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="avng-dossier-action-bar">
+                                        <button type="button" class="btn-dossier-register">REGISTER NOW</button>
+                                        <button type="button" class="btn-dossier-close">CLOSE</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop 10: CODE THE WEB -->
+                        <div class="col-lg-6 col-md-6 col-sm-12 d-flex justify-content-center avng-card-col">
+                            <div class="avng-card">
+                                <div class="avng-card-corner avng-corner-tl"></div>
+                                <div class="avng-card-corner avng-corner-tr"></div>
+                                <div class="avng-card-corner avng-corner-bl"></div>
+                                <div class="avng-card-corner avng-corner-br"></div>
+                                <div class="avng-card-cover">
+                                    <h2 class="avng-card-title">CODE THE WEB: JAVASCRIPT & REACT</h2>
+                                    <div class="avng-card-img-wrap">
+                                        <div class="avng-card-badge">WORKSHOP</div>
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg"
+                                            alt="WEBDEV">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Workshop/webdev.jpeg"
+                                            alt="WEBDEV Color">
+                                        <div class="avng-scan-line"></div>
+                                    </div>
+                                    <div class="avng-card-body">
+                                        <p class="avng-card-desc">A hands-on journey through modern web development with
+                                            JavaScript and React to build dynamic web applications.</p>
+                                        <div class="avng-card-meta">
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>LEVEL: <strong
+                                                        class="avng-meta-val">DEVELOPER</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">WEB LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TYPE: <strong
+                                                        class="avng-meta-val">FULL-STACK</strong></span></div>
+                                        </div>
+                                        <button class="btn-mission-dossier">
+                                            VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="avng-card-dossier-panel">
+                                    <div class="avng-dossier-panel-header">
+                                        <span class="avng-dossier-stamp-badge">CLASSIFIED // WORKSHOP</span>
+                                        <ion-icon name="hardware-chip-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
+                                    </div>
+                                    <div class="avng-dossier-panel-content">
+                                        <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
+                                        <p>A hands-on bootcamp building dynamic frontend applications with modern
+                                            JavaScript ES6+, React components, state management, and API integration.
+                                        </p>
+                                        <div class="avng-dossier-meta-grid">
+                                            <div class="avng-dossier-meta-cell">LEVEL: <strong>DEVELOPER</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>WEB LAB</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PREREQUISITE: <strong>NODE.JS & VS
+                                                    CODE</strong></div>
                                             <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;700</strong></div>
                                         </div>
                                     </div>
@@ -853,7 +1128,8 @@
             <section id="paperpresentation" class="paperpresentation">
                 <!-- Avengers Hero Banner: Captain America / Paper Presentation -->
                 <div class="avng-hero-banner avng-hero-paper">
-                    <img src="assets/marvel/captain.png" class="marvel-hero-bg marvel-captain" alt="Captain America" loading="lazy">
+                    <img src="assets/marvel/captain.png" class="marvel-hero-bg marvel-captain" alt="Captain America"
+                        loading="lazy">
                     <h1 class="avng-hero-banner__title">PAPER PRESENTATION</h1>
                     <p class="avng-hero-banner__tagline">Defend your research &bull; Present with valor</p>
                 </div>
@@ -872,17 +1148,30 @@
                                     <h2 class="avng-card-title">ORBITRONIX</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">PAPER PRESENTATION</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/ORBITRONIX.jpeg" alt="ORBITRONIX">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/ORBITRONIX.jpeg" alt="ORBITRONIX Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/ORBITRONIX.jpeg"
+                                            alt="ORBITRONIX">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/ORBITRONIX.jpeg"
+                                            alt="ORBITRONIX Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Reimagining Space, Redefining Possibilities — Next generation aerospace and space tech paper presentations.</p>
+                                        <p class="avng-card-desc">Reimagining Space, Redefining Possibilities — Next
+                                            generation aerospace and space tech paper presentations.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong class="avng-meta-val">AERO & SPACE</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>TIME: <strong class="avng-meta-val">15 MINS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">HALL G101</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TEAM: <strong class="avng-meta-val">MAX 3</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong
+                                                        class="avng-meta-val">AERO & SPACE</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TIME: <strong
+                                                        class="avng-meta-val">15 MINS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">HALL G101</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TEAM: <strong
+                                                        class="avng-meta-val">MAX 3</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -892,18 +1181,26 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // PAPER PRESENTATION</span>
-                                        <ion-icon name="document-text-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="document-text-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Reimagining Space, Redefining Possibilities — Present groundbreaking research on aerospace engineering, satellite propulsion, autonomous drones, and space exploration tech.</p>
+                                        <p>Reimagining Space, Redefining Possibilities — Present groundbreaking research
+                                            on aerospace engineering, satellite propulsion, autonomous drones, and space
+                                            exploration tech.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>AERO & SPACE TECH</strong></div>
-                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15 MINS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>AERO & SPACE
+                                                    TECH</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15
+                                                    MINS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>HALL G101</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>1 TO 3 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>1 TO 3
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER
+                                                    TEAM</strong></div>
                                         </div>
                                         <h4 class="avng-dossier-section-title">PRESENTATION RULES</h4>
                                         <ul class="avng-dossier-rules-list">
@@ -931,17 +1228,30 @@
                                     <h2 class="avng-card-title">SUSTAINOVATE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">PAPER PRESENTATION</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/SUSTAINOVATE.jpeg" alt="SUSTAINOVATE">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/SUSTAINOVATE.jpeg" alt="SUSTAINOVATE Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/SUSTAINOVATE.jpeg"
+                                            alt="SUSTAINOVATE">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/SUSTAINOVATE.jpeg"
+                                            alt="SUSTAINOVATE Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Tech-Driven Paths to a Sustainable Future — Green engineering, clean energy, and smart eco solutions.</p>
+                                        <p class="avng-card-desc">Tech-Driven Paths to a Sustainable Future — Green
+                                            engineering, clean energy, and smart eco solutions.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong class="avng-meta-val">CLEANTECH</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>TIME: <strong class="avng-meta-val">15 MINS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">HALL G102</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TEAM: <strong class="avng-meta-val">MAX 3</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong
+                                                        class="avng-meta-val">CLEANTECH</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TIME: <strong
+                                                        class="avng-meta-val">15 MINS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">HALL G102</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TEAM: <strong
+                                                        class="avng-meta-val">MAX 3</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -951,18 +1261,26 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // PAPER PRESENTATION</span>
-                                        <ion-icon name="document-text-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="document-text-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Tech-Driven Paths to a Sustainable Future — Present papers on green engineering, clean energy grids, carbon capture, and eco-friendly smart infrastructure.</p>
+                                        <p>Tech-Driven Paths to a Sustainable Future — Present papers on green
+                                            engineering, clean energy grids, carbon capture, and eco-friendly smart
+                                            infrastructure.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>CLEANTECH & ECO</strong></div>
-                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15 MINS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>CLEANTECH & ECO</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15
+                                                    MINS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>HALL G102</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER
+                                                    TEAM</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -984,17 +1302,30 @@
                                     <h2 class="avng-card-title">INTELLISENSEX</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">PAPER PRESENTATION</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/INTELLISENSEX.jpeg" alt="IntelliSenseX">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/INTELLISENSEX.jpeg" alt="IntelliSenseX Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/INTELLISENSEX.jpeg"
+                                            alt="IntelliSenseX">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/INTELLISENSEX.jpeg"
+                                            alt="IntelliSenseX Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">From data to decision in real time, pioneering continuous health monitoring for everyone.</p>
+                                        <p class="avng-card-desc">From data to decision in real time, pioneering
+                                            continuous health monitoring for everyone.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong class="avng-meta-val">BIOMEDICAL AI</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>TIME: <strong class="avng-meta-val">15 MINS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">HALL G103</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TEAM: <strong class="avng-meta-val">MAX 3</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong
+                                                        class="avng-meta-val">BIOMEDICAL AI</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TIME: <strong
+                                                        class="avng-meta-val">15 MINS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">HALL G103</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TEAM: <strong
+                                                        class="avng-meta-val">MAX 3</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1004,18 +1335,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // PAPER PRESENTATION</span>
-                                        <ion-icon name="document-text-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="document-text-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Pioneering continuous health monitoring, biosensor networks, and AI-driven medical diagnostic systems.</p>
+                                        <p>Pioneering continuous health monitoring, biosensor networks, and AI-driven
+                                            medical diagnostic systems.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>BIOMEDICAL & AI</strong></div>
-                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15 MINS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>BIOMEDICAL & AI</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15
+                                                    MINS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>HALL G103</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER
+                                                    TEAM</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1037,17 +1375,30 @@
                                     <h2 class="avng-card-title">NEURONICHE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">PAPER PRESENTATION</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/NEURONICHE.jpg" alt="NEURONICHE">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/NEURONICHE.jpg" alt="NEURONICHE Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/NEURONICHE.jpg"
+                                            alt="NEURONICHE">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/NEURONICHE.jpg"
+                                            alt="NEURONICHE Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Redefining Chatbots with Creativity — Advanced Natural Language Processing & Conversational AI.</p>
+                                        <p class="avng-card-desc">Redefining Chatbots with Creativity — Advanced Natural
+                                            Language Processing & Conversational AI.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong class="avng-meta-val">NLP & LLMS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>TIME: <strong class="avng-meta-val">15 MINS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">HALL G104</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TEAM: <strong class="avng-meta-val">MAX 3</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong
+                                                        class="avng-meta-val">NLP & LLMS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TIME: <strong
+                                                        class="avng-meta-val">15 MINS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">HALL G104</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TEAM: <strong
+                                                        class="avng-meta-val">MAX 3</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1057,18 +1408,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // PAPER PRESENTATION</span>
-                                        <ion-icon name="document-text-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="document-text-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Redefining Conversational AI — Present research on Large Language Model fine-tuning, RAG pipelines, and neuro-symbolic NLP architectures.</p>
+                                        <p>Redefining Conversational AI — Present research on Large Language Model
+                                            fine-tuning, RAG pipelines, and neuro-symbolic NLP architectures.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>NLP & LLMS</strong></div>
-                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15 MINS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>NLP & LLMS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15
+                                                    MINS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>HALL G104</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER
+                                                    TEAM</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1090,17 +1448,30 @@
                                     <h2 class="avng-card-title">RIPPLE ROOM</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">PAPER PRESENTATION</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/RIPPLE_ROOM.jpg" alt="Ripple Room">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/RIPPLE_ROOM.jpg" alt="Ripple Room Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/RIPPLE_ROOM.jpg"
+                                            alt="Ripple Room">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Paper Presentation/RIPPLE_ROOM.jpg"
+                                            alt="Ripple Room Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Illuminating the Future, One Bit at a Time — Optical computing and quantum signal processing.</p>
+                                        <p class="avng-card-desc">Illuminating the Future, One Bit at a Time — Optical
+                                            computing and quantum signal processing.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong class="avng-meta-val">OPTICS & QUANTUM</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>TIME: <strong class="avng-meta-val">15 MINS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">HALL G105</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>TEAM: <strong class="avng-meta-val">MAX 3</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DOMAIN: <strong
+                                                        class="avng-meta-val">OPTICS & QUANTUM</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TIME: <strong
+                                                        class="avng-meta-val">15 MINS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">HALL G105</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>TEAM: <strong
+                                                        class="avng-meta-val">MAX 3</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1110,18 +1481,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // PAPER PRESENTATION</span>
-                                        <ion-icon name="document-text-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="document-text-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Illuminating the Future — Present cutting-edge work in optical computing, photonic integrated circuits, and quantum signal processing.</p>
+                                        <p>Illuminating the Future — Present cutting-edge work in optical computing,
+                                            photonic integrated circuits, and quantum signal processing.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>OPTICS & QUANTUM</strong></div>
-                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15 MINS</strong></div>
+                                            <div class="avng-dossier-meta-cell">DOMAIN: <strong>OPTICS &
+                                                    QUANTUM</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRESENTATION TIME: <strong>15
+                                                    MINS</strong></div>
                                             <div class="avng-dossier-meta-cell">VENUE: <strong>HALL G105</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>MAX 3
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;300 PER
+                                                    TEAM</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1143,7 +1521,8 @@
             <section id="flagship" class="flagship">
                 <!-- Avengers Hero Banner: Infinity Stones / Flagship -->
                 <div class="avng-hero-banner avng-hero-flagship">
-                    <img src="assets/marvel/flagship.png" class="marvel-hero-bg marvel-gauntlet" alt="Flagship Marvel Character" loading="lazy">
+                    <img src="assets/marvel/flagship.png" class="marvel-hero-bg marvel-gauntlet"
+                        alt="Flagship Marvel Character" loading="lazy">
                     <h1 class="avng-hero-banner__title">FLAGSHIP EVENTS</h1>
                     <p class="avng-hero-banner__tagline">The ultimate convergence of power</p>
                 </div>
@@ -1162,17 +1541,30 @@
                                     <h2 class="avng-card-title">CHROMA RUSH</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">FLAGSHIP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Chroma_Rush.jpeg" alt="CHROMA RUSH">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Chroma_Rush.jpeg" alt="CHROMA RUSH Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Chroma_Rush.jpeg"
+                                            alt="CHROMA RUSH">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Chroma_Rush.jpeg"
+                                            alt="CHROMA RUSH Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Pick your color. Build your bot. Follow the line, dodge the traps, and race to ultimate glory!</p>
+                                        <p class="avng-card-desc">Pick your color. Build your bot. Follow the line,
+                                            dodge the traps, and race to ultimate glory!</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>PRIZE: <strong class="avng-meta-val">&#8377;25,000</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">FULL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">ROBO TRACK</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>SQUAD: <strong class="avng-meta-val">3-4 BOTS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;25,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">ROBO TRACK</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">3-4 BOTS</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1182,18 +1574,26 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
-                                        <ion-icon name="shield-checkmark-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Pick your color. Build your autonomous bot. High-speed line follower challenge navigating color-coded grids, sharp turns, and speed traps.</p>
+                                        <p>Pick your color. Build your autonomous bot. High-speed line follower
+                                            challenge navigating color-coded grids, sharp turns, and speed traps.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">PRIZE POOL: <strong>&#8377;25,000</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>ROBO TRACK ARENA</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">SQUAD SIZE: <strong>3-4 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER BOT</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;25,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>ROBO TRACK ARENA</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">SQUAD SIZE: <strong>3-4 MEMBERS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER BOT</strong>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1215,17 +1615,30 @@
                                     <h2 class="avng-card-title">BOT BATTLE ARENA</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">FLAGSHIP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Bot_Battle_Arena.jpeg" alt="BOT BATTLE">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Bot_Battle_Arena.jpeg" alt="BOT BATTLE Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Bot_Battle_Arena.jpeg"
+                                            alt="BOT BATTLE">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Bot_Battle_Arena.jpeg"
+                                            alt="BOT BATTLE Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Unleash your engineering prowess as custom combat bots race, maneuver, and conquer high-voltage challenges!</p>
+                                        <p class="avng-card-desc">Unleash your engineering prowess as custom combat bots
+                                            race, maneuver, and conquer high-voltage challenges!</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>PRIZE: <strong class="avng-meta-val">&#8377;30,000</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">FULL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">COMBAT ARENA</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>SQUAD: <strong class="avng-meta-val">3-5 CREW</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;30,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">FULL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">COMBAT ARENA</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">3-5 CREW</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1235,18 +1648,26 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
-                                        <ion-icon name="shield-checkmark-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Custom combat bots clash in the high-voltage arena. Pushing power, weapons safety, autonomous maneuvers, and team survival battles.</p>
+                                        <p>Custom combat bots clash in the high-voltage arena. Pushing power, weapons
+                                            safety, autonomous maneuvers, and team survival battles.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">PRIZE POOL: <strong>&#8377;30,000</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>COMBAT ARENA</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">CREW SIZE: <strong>3-5 CREW</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;600 PER BOT</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;30,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>FULL DAY</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>COMBAT ARENA</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">CREW SIZE: <strong>3-5 CREW</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;600 PER BOT</strong>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1268,17 +1689,30 @@
                                     <h2 class="avng-card-title">F-ZERO PROTOCOL</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">FLAGSHIP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/F_Zero_protocol.jpeg" alt="F-ZERO">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/F_Zero_protocol.jpeg" alt="F-ZERO Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/F_Zero_protocol.jpeg"
+                                            alt="F-ZERO">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/F_Zero_protocol.jpeg"
+                                            alt="F-ZERO Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">“Full throttle. Zero margin. One winner.” High-speed autonomous and RC vehicle speedway challenge.</p>
+                                        <p class="avng-card-desc">“Full throttle. Zero margin. One winner.” High-speed
+                                            autonomous and RC vehicle speedway challenge.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>PRIZE: <strong class="avng-meta-val">&#8377;20,000</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">4 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">SPEEDWAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>SQUAD: <strong class="avng-meta-val">2-4 PILOTS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;20,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">4 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">SPEEDWAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">2-4 PILOTS</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1288,18 +1722,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
-                                        <ion-icon name="shield-checkmark-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Full throttle speedway racing. High-speed autonomous navigation, obstacle clearance, and speed time trials.</p>
+                                        <p>Full throttle speedway racing. High-speed autonomous navigation, obstacle
+                                            clearance, and speed time trials.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">PRIZE POOL: <strong>&#8377;20,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;20,000</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>4 HOURS</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>SPEEDWAY TRACK</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">SQUAD SIZE: <strong>2-4 PILOTS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER CAR</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>SPEEDWAY TRACK</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">SQUAD SIZE: <strong>2-4 PILOTS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER CAR</strong>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1321,17 +1762,30 @@
                                     <h2 class="avng-card-title">INNOVXPO</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">FLAGSHIP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/InnovXpo.jpeg" alt="InnovXpo">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/InnovXpo.jpeg" alt="InnovXpo Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/InnovXpo.jpeg"
+                                            alt="InnovXpo">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/InnovXpo.jpeg"
+                                            alt="InnovXpo Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Where creativity meets technology – step in, present, and inspire at the Grand National Project Expo!</p>
+                                        <p class="avng-card-desc">Where creativity meets technology – step in, present,
+                                            and inspire at the Grand National Project Expo!</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>PRIZE: <strong class="avng-meta-val">&#8377;50,000</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">ALL DAY</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">EXPO HALL</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>SQUAD: <strong class="avng-meta-val">UP TO 4</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;50,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">ALL DAY</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">EXPO HALL</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">UP TO 4</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1341,18 +1795,25 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
-                                        <ion-icon name="shield-checkmark-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>Grand National Project Expo displaying innovative engineering hardware, working prototypes, and software solutions judged by industry leaders.</p>
+                                        <p>Grand National Project Expo displaying innovative engineering hardware,
+                                            working prototypes, and software solutions judged by industry leaders.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">PRIZE POOL: <strong>&#8377;50,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;50,000</strong></div>
                                             <div class="avng-dossier-meta-cell">DURATION: <strong>ALL DAY</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>EXPO HALL GRAND ARENA</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>UP TO 4 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER PROJECT</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>EXPO HALL GRAND
+                                                    ARENA</strong></div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11, 2025</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>UP TO 4
+                                                    MEMBERS</strong></div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;500 PER
+                                                    PROJECT</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1374,17 +1835,30 @@
                                     <h2 class="avng-card-title">TECH TRIALS – RACE TO REALIZE</h2>
                                     <div class="avng-card-img-wrap">
                                         <div class="avng-card-badge">FLAGSHIP</div>
-                                        <img class="avng-card-img-base" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg" alt="TECH TRIALS">
-                                        <img class="avng-card-img-color" src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg" alt="TECH TRIALS Color">
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg"
+                                            alt="TECH TRIALS">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg"
+                                            alt="TECH TRIALS Color">
                                         <div class="avng-scan-line"></div>
                                     </div>
                                     <div class="avng-card-body">
-                                        <p class="avng-card-desc">Think fast, build smart, and launch big — the ultimate hackathon tech showdown awaits you.</p>
+                                        <p class="avng-card-desc">Think fast, build smart, and launch big — the ultimate
+                                            hackathon tech showdown awaits you.</p>
                                         <div class="avng-card-meta">
-                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline" class="avng-meta-icon"></ion-icon><span>PRIZE: <strong class="avng-meta-val">&#8377;35,000</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="time-outline" class="avng-meta-icon"></ion-icon><span>DURATION: <strong class="avng-meta-val">24 HOURS</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="location-outline" class="avng-meta-icon"></ion-icon><span>VENUE: <strong class="avng-meta-val">INNOVATION LAB</strong></span></div>
-                                            <div class="avng-meta-item"><ion-icon name="people-outline" class="avng-meta-icon"></ion-icon><span>SQUAD: <strong class="avng-meta-val">2-4 MEMBERS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;35,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">24 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">INNOVATION LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">2-4 MEMBERS</strong></span></div>
                                         </div>
                                         <button class="btn-mission-dossier">
                                             VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
@@ -1394,18 +1868,100 @@
                                 <div class="avng-card-dossier-panel">
                                     <div class="avng-dossier-panel-header">
                                         <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
-                                        <ion-icon name="shield-checkmark-outline" class="avng-dossier-header-icon"></ion-icon>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
                                     </div>
                                     <div class="avng-dossier-panel-content">
                                         <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
-                                        <p>24-Hour Hackathon Showdown. Build, prototype, and pitch solutions to real-world industrial problem statements under strict time constraints.</p>
+                                        <p>24-Hour Hackathon Showdown. Build, prototype, and pitch solutions to
+                                            real-world industrial problem statements under strict time constraints.</p>
                                         <div class="avng-dossier-meta-grid">
-                                            <div class="avng-dossier-meta-cell">PRIZE POOL: <strong>&#8377;35,000</strong></div>
-                                            <div class="avng-dossier-meta-cell">DURATION: <strong>24 HOURS NON-STOP</strong></div>
-                                            <div class="avng-dossier-meta-cell">VENUE: <strong>INNOVATION LAB</strong></div>
-                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11-12, 2025</strong></div>
-                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>2-4 MEMBERS</strong></div>
-                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;600 PER TEAM</strong></div>
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;35,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>24 HOURS
+                                                    NON-STOP</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>INNOVATION LAB</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11-12,
+                                                    2025</strong></div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>2-4 MEMBERS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;600 PER
+                                                    TEAM</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="avng-dossier-action-bar">
+                                        <button type="button" class="btn-dossier-register">REGISTER NOW</button>
+                                        <button type="button" class="btn-dossier-close">CLOSE</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flagship 6: TECH TRIALS -->
+                        <div class="col-lg-6 col-md-6 col-sm-12 d-flex justify-content-center avng-card-col">
+                            <div class="avng-card">
+                                <div class="avng-card-corner avng-corner-tl"></div>
+                                <div class="avng-card-corner avng-corner-tr"></div>
+                                <div class="avng-card-corner avng-corner-bl"></div>
+                                <div class="avng-card-corner avng-corner-br"></div>
+                                <div class="avng-card-cover">
+                                    <h2 class="avng-card-title">TECH TRIALS – RACE TO REALIZE</h2>
+                                    <div class="avng-card-img-wrap">
+                                        <div class="avng-card-badge">FLAGSHIP</div>
+                                        <img class="avng-card-img-base"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg"
+                                            alt="TECH TRIALS">
+                                        <img class="avng-card-img-color"
+                                            src="assets/Icons_Srishti24_img/ICONS FOR WEBSITE SRiSHTi/Flagship/Tech_trials_race_to_realize.jpeg"
+                                            alt="TECH TRIALS Color">
+                                        <div class="avng-scan-line"></div>
+                                    </div>
+                                    <div class="avng-card-body">
+                                        <p class="avng-card-desc">Think fast, build smart, and launch big — the ultimate
+                                            hackathon tech showdown awaits you.</p>
+                                        <div class="avng-card-meta">
+                                            <div class="avng-meta-item"><ion-icon name="speedometer-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>PRIZE: <strong
+                                                        class="avng-meta-val">&#8377;35,000</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="time-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>DURATION: <strong
+                                                        class="avng-meta-val">24 HOURS</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="location-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>VENUE: <strong
+                                                        class="avng-meta-val">INNOVATION LAB</strong></span></div>
+                                            <div class="avng-meta-item"><ion-icon name="people-outline"
+                                                    class="avng-meta-icon"></ion-icon><span>SQUAD: <strong
+                                                        class="avng-meta-val">2-4 MEMBERS</strong></span></div>
+                                        </div>
+                                        <button class="btn-mission-dossier">
+                                            VIEW MORE <span class="avng-btn-arrow">&rarr;</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="avng-card-dossier-panel">
+                                    <div class="avng-dossier-panel-header">
+                                        <span class="avng-dossier-stamp-badge">CLASSIFIED // FLAGSHIP</span>
+                                        <ion-icon name="shield-checkmark-outline"
+                                            class="avng-dossier-header-icon"></ion-icon>
+                                    </div>
+                                    <div class="avng-dossier-panel-content">
+                                        <h4 class="avng-dossier-section-title">MISSION OBJECTIVES & OVERVIEW</h4>
+                                        <p>24-Hour Hackathon Showdown. Build, prototype, and pitch solutions to
+                                            real-world industrial problem statements under strict time constraints.</p>
+                                        <div class="avng-dossier-meta-grid">
+                                            <div class="avng-dossier-meta-cell">PRIZE POOL:
+                                                <strong>&#8377;35,000</strong></div>
+                                            <div class="avng-dossier-meta-cell">DURATION: <strong>24 HOURS
+                                                    NON-STOP</strong></div>
+                                            <div class="avng-dossier-meta-cell">VENUE: <strong>INNOVATION LAB</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">DATE: <strong>OCTOBER 11-12,
+                                                    2025</strong></div>
+                                            <div class="avng-dossier-meta-cell">TEAM SIZE: <strong>2-4 MEMBERS</strong>
+                                            </div>
+                                            <div class="avng-dossier-meta-cell">FEE: <strong>&#8377;600 PER
+                                                    TEAM</strong></div>
                                         </div>
                                     </div>
                                     <div class="avng-dossier-action-bar">
@@ -1422,7 +1978,7 @@
             </section>
         </section>
     </main>
-    
+
 
     <script src="js/p5.min.js"></script>
     <script src="js/vanta.topology.min.js"></script>
@@ -1464,39 +2020,66 @@
         <div class="ave-menu-card" role="dialog" aria-label="Navigation menu">
             <button class="ave-menu-close" id="aveMenuClose" aria-label="Close menu">&times;</button>
             <nav class="ave-menu-list">
-                <a href="#register">
+                <a href="register.html">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        </svg>
                     </span>Register
                 </a>
                 <a href="home.html">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
                     </span>Home
                 </a>
                 <a href="event.html">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
                     </span>Events
                 </a>
                 <a href="#workshop">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
                     </span>Workshop
                 </a>
                 <a href="#paperpresentation">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
                     </span>Paper Presentation
                 </a>
                 <a href="#flagship">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="13 17 18 12 13 7" />
+                            <polyline points="6 17 11 12 6 7" />
+                        </svg>
                     </span>Flagship
                 </a>
                 <a href="home.html#contact">
                     <span class="icon">
-                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
                     </span>Contact
                 </a>
             </nav>
@@ -1510,172 +2093,172 @@
 
     <!-- ScrollSpy: Single-page smooth scroll + active nav tracking -->
     <script>
-    (function() {
-        'use strict';
-        var SECTION_IDS = ['workshop', 'paperpresentation', 'flagship'];
-        var THEME_MAP = {
-            workshop: 'workshop',
-            paperpresentation: 'paperpresentation',
-            flagship: 'flagship'
-        };
-        var currentActive = '';
-        var isScrolling = false;
+        (function () {
+            'use strict';
+            var SECTION_IDS = ['workshop', 'paperpresentation', 'flagship'];
+            var THEME_MAP = {
+                workshop: 'workshop',
+                paperpresentation: 'paperpresentation',
+                flagship: 'flagship'
+            };
+            var currentActive = '';
+            var isScrolling = false;
 
-        // --- Ensure all sections and zigzag dividers are visible ---
-        SECTION_IDS.forEach(function(id) {
-            var el = document.getElementById(id);
-            if (el) {
-                el.style.display = '';
-                el.style.opacity = '1';
-                el.style.transition = '';
-            }
-        });
-        // Show zigzag dividers
-        document.querySelectorAll('.avng-zigzag-divider').forEach(function(d) {
-            d.style.display = '';
-        });
-
-        // --- Highlight a single nav item ---
-        function highlightNav(sectionId) {
-            if (sectionId === currentActive) return;
-            currentActive = sectionId;
-
-            // Desktop nav
-            var desktopLinks = document.querySelectorAll('.avng-desktop-nav__links a[data-nav-id]');
-            desktopLinks.forEach(function(link) {
-                link.classList.remove('avng-nav-active');
-            });
-            desktopLinks.forEach(function(link) {
-                if (link.getAttribute('data-nav-id') === sectionId) {
-                    link.classList.add('avng-nav-active');
+            // --- Ensure all sections and zigzag dividers are visible ---
+            SECTION_IDS.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) {
+                    el.style.display = '';
+                    el.style.opacity = '1';
+                    el.style.transition = '';
                 }
             });
-
-            // Mobile nav
-            var mobileLinks = document.querySelectorAll('.ave-menu-list a');
-            mobileLinks.forEach(function(link) {
-                var href = link.getAttribute('href') || '';
-                if (href === '#' + sectionId) {
-                    link.classList.add('active');
-                } else if (href.charAt(0) === '#' && SECTION_IDS.indexOf(href.substring(1)) !== -1) {
-                    link.classList.remove('active');
-                }
+            // Show zigzag dividers
+            document.querySelectorAll('.avng-zigzag-divider').forEach(function (d) {
+                d.style.display = '';
             });
 
-            // Update data-active attribute
-            var desktopNav = document.querySelector('.avng-desktop-nav');
-            if (desktopNav) desktopNav.setAttribute('data-active', sectionId);
+            // --- Highlight a single nav item ---
+            function highlightNav(sectionId) {
+                if (sectionId === currentActive) return;
+                currentActive = sectionId;
 
-            // Update cinematic background theme
-            if (window.setCinematicTheme && THEME_MAP[sectionId]) {
-                window.setCinematicTheme(THEME_MAP[sectionId]);
-            }
-
-            // Update URL hash without jumping
-            if (!isScrolling && history.replaceState) {
-                history.replaceState(null, '', '#' + sectionId);
-            }
-        }
-
-        // --- IntersectionObserver ScrollSpy ---
-        var observer = new IntersectionObserver(function(entries) {
-            // Find the entry with the largest intersection ratio
-            var best = null;
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    if (!best || entry.intersectionRatio > best.intersectionRatio) {
-                        best = entry;
+                // Desktop nav
+                var desktopLinks = document.querySelectorAll('.avng-desktop-nav__links a[data-nav-id]');
+                desktopLinks.forEach(function (link) {
+                    link.classList.remove('avng-nav-active');
+                });
+                desktopLinks.forEach(function (link) {
+                    if (link.getAttribute('data-nav-id') === sectionId) {
+                        link.classList.add('avng-nav-active');
                     }
+                });
+
+                // Mobile nav
+                var mobileLinks = document.querySelectorAll('.ave-menu-list a');
+                mobileLinks.forEach(function (link) {
+                    var href = link.getAttribute('href') || '';
+                    if (href === '#' + sectionId) {
+                        link.classList.add('active');
+                    } else if (href.charAt(0) === '#' && SECTION_IDS.indexOf(href.substring(1)) !== -1) {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Update data-active attribute
+                var desktopNav = document.querySelector('.avng-desktop-nav');
+                if (desktopNav) desktopNav.setAttribute('data-active', sectionId);
+
+                // Update cinematic background theme
+                if (window.setCinematicTheme && THEME_MAP[sectionId]) {
+                    window.setCinematicTheme(THEME_MAP[sectionId]);
                 }
+
+                // Update URL hash without jumping
+                if (!isScrolling && history.replaceState) {
+                    history.replaceState(null, '', '#' + sectionId);
+                }
+            }
+
+            // --- IntersectionObserver ScrollSpy ---
+            var observer = new IntersectionObserver(function (entries) {
+                // Find the entry with the largest intersection ratio
+                var best = null;
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        if (!best || entry.intersectionRatio > best.intersectionRatio) {
+                            best = entry;
+                        }
+                    }
+                });
+                if (best) {
+                    highlightNav(best.target.id);
+                }
+            }, {
+                threshold: [0.1, 0.2, 0.3, 0.4, 0.5],
+                rootMargin: '-80px 0px -20% 0px'
             });
-            if (best) {
-                highlightNav(best.target.id);
-            }
-        }, {
-            threshold: [0.1, 0.2, 0.3, 0.4, 0.5],
-            rootMargin: '-80px 0px -20% 0px'
-        });
 
-        SECTION_IDS.forEach(function(id) {
-            var el = document.getElementById(id);
-            if (el) observer.observe(el);
-        });
+            SECTION_IDS.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) observer.observe(el);
+            });
 
-        // --- Smooth scroll on nav click ---
-        document.addEventListener('click', function(e) {
-            var link = e.target.closest('a');
-            if (!link) return;
-            var href = link.getAttribute('href') || '';
-            if (href.charAt(0) !== '#') return;
-            var targetId = href.substring(1);
-            if (SECTION_IDS.indexOf(targetId) === -1) return;
+            // --- Smooth scroll on nav click ---
+            document.addEventListener('click', function (e) {
+                var link = e.target.closest('a');
+                if (!link) return;
+                var href = link.getAttribute('href') || '';
+                if (href.charAt(0) !== '#') return;
+                var targetId = href.substring(1);
+                if (SECTION_IDS.indexOf(targetId) === -1) return;
 
-            e.preventDefault();
-            var target = document.getElementById(targetId);
-            if (!target) return;
+                e.preventDefault();
+                var target = document.getElementById(targetId);
+                if (!target) return;
 
-            // Close mobile menu if open
-            var overlay = document.getElementById('aveMenu');
-            if (overlay) overlay.classList.remove('active');
-            document.body.classList.remove('ave-menu-open');
+                // Close mobile menu if open
+                var overlay = document.getElementById('aveMenu');
+                if (overlay) overlay.classList.remove('active');
+                document.body.classList.remove('ave-menu-open');
 
-            // Smooth scroll
-            isScrolling = true;
-            var navHeight = 80;
-            var targetY = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
+                // Smooth scroll
+                isScrolling = true;
+                var navHeight = 80;
+                var targetY = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                window.scrollTo({ top: targetY, behavior: 'smooth' });
 
-            // Update hash after scroll
-            history.pushState(null, '', '#' + targetId);
-            highlightNav(targetId);
+                // Update hash after scroll
+                history.pushState(null, '', '#' + targetId);
+                highlightNav(targetId);
 
-            setTimeout(function() { isScrolling = false; }, 800);
-        });
+                setTimeout(function () { isScrolling = false; }, 800);
+            });
 
-        // --- Handle browser back/forward ---
-        window.addEventListener('popstate', function() {
-            var hash = window.location.hash.replace('#', '');
-            if (hash && SECTION_IDS.indexOf(hash) !== -1) {
-                var target = document.getElementById(hash);
-                if (target) {
-                    var navHeight = 80;
-                    var targetY = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                    window.scrollTo({ top: targetY, behavior: 'smooth' });
-                    highlightNav(hash);
-                }
-            }
-        });
-
-        // --- Initial page load: handle ?section= (legacy) or #hash ---
-        (function handleInitialLoad() {
-            var hash = window.location.hash.replace('#', '');
-            // Also support legacy ?section= URLs by converting them
-            if (!hash) {
-                var params = new URLSearchParams(window.location.search);
-                var section = params.get('section');
-                if (section && SECTION_IDS.indexOf(section) !== -1) {
-                    hash = section;
-                    history.replaceState(null, '', '#' + hash);
-                }
-            }
-            if (hash && SECTION_IDS.indexOf(hash) !== -1) {
-                // Delay scroll to after page render
-                setTimeout(function() {
+            // --- Handle browser back/forward ---
+            window.addEventListener('popstate', function () {
+                var hash = window.location.hash.replace('#', '');
+                if (hash && SECTION_IDS.indexOf(hash) !== -1) {
                     var target = document.getElementById(hash);
                     if (target) {
                         var navHeight = 80;
                         var targetY = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
                         window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        highlightNav(hash);
                     }
-                    highlightNav(hash);
-                }, 300);
-            } else {
-                // Default: highlight workshop
-                highlightNav('workshop');
-                if (window.setCinematicTheme) window.setCinematicTheme('workshop');
-            }
+                }
+            });
+
+            // --- Initial page load: handle ?section= (legacy) or #hash ---
+            (function handleInitialLoad() {
+                var hash = window.location.hash.replace('#', '');
+                // Also support legacy ?section= URLs by converting them
+                if (!hash) {
+                    var params = new URLSearchParams(window.location.search);
+                    var section = params.get('section');
+                    if (section && SECTION_IDS.indexOf(section) !== -1) {
+                        hash = section;
+                        history.replaceState(null, '', '#' + hash);
+                    }
+                }
+                if (hash && SECTION_IDS.indexOf(hash) !== -1) {
+                    // Delay scroll to after page render
+                    setTimeout(function () {
+                        var target = document.getElementById(hash);
+                        if (target) {
+                            var navHeight = 80;
+                            var targetY = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                            window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        }
+                        highlightNav(hash);
+                    }, 300);
+                } else {
+                    // Default: highlight workshop
+                    highlightNav('workshop');
+                    if (window.setCinematicTheme) window.setCinematicTheme('workshop');
+                }
+            })();
         })();
-    })();
     </script>
     <script src="js/classified-dossier.js"></script>
 </body>
