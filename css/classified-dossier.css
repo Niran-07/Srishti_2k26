@@ -234,16 +234,16 @@
     transform: scale(1.04);
 }
 
-/* Animated HUD Scan Line across Image */
+/* Animated HUD Scan Line across Image (Iron Man Arc Reactor Red Glow) */
 .avng-scan-line {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, transparent 0%, rgba(94, 255, 122, 0.8) 50%, transparent 100%);
-    box-shadow: 0 0 12px #5eff7a;
-    opacity: 0.6;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 59, 48, 0.85) 50%, transparent 100%);
+    box-shadow: 0 0 14px #FF3B30, 0 0 6px #FF6B5E;
+    opacity: 0.8;
     pointer-events: none;
     animation: scanLineAnim 4s linear infinite;
     z-index: 3;
@@ -264,7 +264,7 @@
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    justify-content: space-between;
+    justify-content: flex-start;
     background: linear-gradient(180deg, #10141C 0%, #0c1018 100%);
     position: relative;
     z-index: 4;
@@ -275,7 +275,7 @@
     font-size: 0.94rem;
     color: #b0c0d6;
     line-height: 1.55;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -313,10 +313,105 @@
     color: #ffffff;
 }
 
+/* --------------------------------------------------------------------------
+   CARD-FACE INFORMATION BOX (Domain | Time | Venue | Team)
+   -------------------------------------------------------------------------- */
+.avng-card-info-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: rgba(24, 31, 41, 0.85);
+    border: 1px solid rgba(94, 255, 122, 0.18);
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.avng-card-info-cell {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #8a99ad;
+    letter-spacing: 0.8px;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.avng-card-info-cell strong {
+    color: #ffffff;
+    display: block;
+    margin-top: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   SPONSORED BY SECTION (LEFT-ALIGNED HEADING, CENTERED LOGO, COMPACT SPACING)
+   -------------------------------------------------------------------------- */
+.avng-card-sponsor-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin-top: 0;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+.avng-sponsor-heading {
+    font-family: 'Orbitron', 'Cinzel', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #5eff7a;
+    text-transform: uppercase;
+    text-align: left;
+    align-self: flex-start;
+    width: 100%;
+    margin: 0 0 8px 0;
+    text-shadow: 0 0 8px rgba(94, 255, 122, 0.4);
+}
+
+.avng-sponsor-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.avng-sponsor-logo {
+    max-width: 135px;
+    max-height: 55px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+.avng-sponsor-logo:hover {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 10px rgba(94, 255, 122, 0.4));
+}
+
 /* VIEW MORE BUTTON (Dark Metallic Purple with Hulk Green Hover Glow) */
 .btn-mission-dossier {
     position: relative;
     width: 100%;
+    margin-top: auto;
     padding: 13px 20px;
     background: linear-gradient(135deg, rgba(45, 27, 78, 0.85) 0%, rgba(24, 18, 43, 0.95) 100%);
     border: 1px solid rgba(130, 90, 255, 0.5);
@@ -715,6 +810,71 @@ body.avng-modal-open .ave-nav {
     }
 }
 
+/* --------------------------------------------------------------------------
+   MOBILE RESPONSIVE: SINGLE-COLUMN CARD LAYOUT (≤768px)
+   Forces one card per row for readability on phones and small tablets.
+   Desktop and tablet (>768px) layouts are completely unaffected.
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* Force single-column layout by overriding Bootstrap col-md-6 */
+    .avng-card-col {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-bottom: 20px;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* Let cards fill the full column width */
+    .avng-card {
+        max-width: 100%;
+        width: 100%;
+        height: auto !important;
+        min-height: auto;
+    }
+
+    /* Allow card image area to breathe */
+    .avng-card-img-wrap {
+        height: 220px;
+    }
+
+    /* Card description: always fully visible, no clipping */
+    .avng-card-desc {
+        overflow: visible !important;
+        text-overflow: unset !important;
+        -webkit-line-clamp: unset !important;
+        display: block !important;
+        white-space: normal !important;
+    }
+
+    /* Card container: comfortable mobile padding */
+    #workshop #card-container,
+    #paperpresentation #card-container,
+    #flagship #card-container,
+    #card-container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    /* Reduce hero-to-cards gap for tighter mobile flow */
+    .avng-hero-banner {
+        margin-bottom: 50px !important;
+    }
+
+    /* Reduce section gap on mobile */
+    #workshop,
+    #paperpresentation,
+    #flagship {
+        margin-bottom: 60px !important;
+    }
+
+    /* Row gap consistency */
+    .row {
+        gap: 0;
+    }
+}
+
 /* ==========================================================================
    INLINE EXPANDING MISSION DOSSIER FOLDER COMPONENT (NO POPUPS)
    ========================================================================== */
@@ -741,10 +901,13 @@ body.avng-modal-open .ave-nav {
     transition: all 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Card Container in Expanded State */
+/* Card Container in Expanded State (Fixed 85vh Height Viewport Panel) */
 .avng-card-col.is-expanded .avng-card {
     max-width: 100% !important;
     width: 100% !important;
+    height: 85vh !important;
+    max-height: 700px !important;
+    min-height: 500px !important;
     display: flex !important;
     flex-direction: row !important;
     align-items: stretch !important;
@@ -753,6 +916,7 @@ body.avng-modal-open .ave-nav {
                 0 0 40px rgba(130, 90, 255, 0.4),
                 0 0 20px rgba(94, 255, 122, 0.25) !important;
     transform: none !important;
+    overflow: hidden !important;
 }
 
 /* Cover (Normal State: 100% Full Width Card Body. Expanded State: Fixed 380px Left Column) */
@@ -772,6 +936,9 @@ body.avng-modal-open .ave-nav {
 .avng-card-col.is-expanded .avng-card-cover {
     width: 380px;
     flex: 0 0 380px;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
     border-right: 1px solid rgba(94, 255, 122, 0.3);
     background: linear-gradient(180deg, #10141C 0%, #161F2C 100%);
     pointer-events: none;
@@ -781,7 +948,7 @@ body.avng-modal-open .ave-nav {
     display: none !important;
 }
 
-/* Dossier Right Panel (Hidden in Normal State, Unfolds Left to Right When Expanded) */
+/* Dossier Right Panel (Fixed Container Height, Unfolds Left to Right) */
 .avng-card-dossier-panel {
     flex: 1 1 auto;
     display: none !important;
@@ -789,13 +956,17 @@ body.avng-modal-open .ave-nav {
     justify-content: space-between;
     background: rgba(14, 18, 26, 0.98);
     border-left: 1px solid rgba(94, 255, 122, 0.3);
-    padding: 24px 30px;
+    padding: 20px 24px 0 24px;
     position: relative;
     z-index: 1;
     opacity: 0;
     transform: translateX(-15px);
     transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
                 transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-sizing: border-box;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
 }
 
 .avng-card-col.is-expanded .avng-card-dossier-panel {
@@ -804,119 +975,209 @@ body.avng-modal-open .ave-nav {
     transform: translateX(0) !important;
 }
 
-/* Header inside Dossier Panel */
+/* Header inside Dossier Panel — HIDDEN */
 .avng-dossier-panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid rgba(94, 255, 122, 0.25);
+    display: none !important;
 }
 
-.avng-dossier-stamp-badge {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #5eff7a;
-    background: rgba(94, 255, 122, 0.1);
-    border: 1px solid rgba(94, 255, 122, 0.4);
-    padding: 4px 12px;
-    border-radius: 4px;
-    text-transform: uppercase;
-}
-
+.avng-dossier-stamp-badge,
 .avng-dossier-header-icon {
-    font-size: 22px;
-    color: #5eff7a;
-    filter: drop-shadow(0 0 8px rgba(94, 255, 122, 0.7));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: none !important;
 }
 
-/* Content Body inside Dossier Panel */
-.avng-dossier-panel-content {
+/* --------------------------------------------------------------------------
+   CONTINUOUS SCROLLABLE MISSION BRIEFING PANEL (NO TABS)
+   -------------------------------------------------------------------------- */
+
+/* Scrollable Content Container (Middle Section ONLY Scrolls) */
+.avng-dossier-scroll-contents {
     flex: 1 1 auto;
-    max-height: 480px;
     overflow-y: auto;
-    padding-right: 10px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding: 10px 12px 24px 0;
     color: #d1e0f0;
     font-family: 'Rajdhani', sans-serif;
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     line-height: 1.55;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #5eff7a transparent;
 }
 
-.avng-dossier-panel-content::-webkit-scrollbar {
+/* Custom Avengers-Themed Thin Scrollbar */
+.avng-dossier-scroll-contents::-webkit-scrollbar {
     width: 6px;
 }
-.avng-dossier-panel-content::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.3);
-}
-.avng-dossier-panel-content::-webkit-scrollbar-thumb {
-    background: #5eff7a;
+.avng-dossier-scroll-contents::-webkit-scrollbar-track {
+    background: transparent;
     border-radius: 3px;
 }
+.avng-dossier-scroll-contents::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #5eff7a 0%, #38d96c 100%);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(94, 255, 122, 0.5);
+}
+.avng-dossier-scroll-contents::-webkit-scrollbar-thumb:hover {
+    background: #5eff7a;
+    box-shadow: 0 0 12px rgba(94, 255, 122, 0.8);
+}
 
+/* Global box-sizing for all dossier panel descendants */
+.avng-card-dossier-panel *,
+.avng-card-dossier-panel *::before,
+.avng-card-dossier-panel *::after {
+    box-sizing: border-box;
+}
+
+/* Mission Section Blocks (40px-50px spacing with subtle dividers) */
+.avng-dossier-section-block {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(94, 255, 122, 0.15);
+}
+
+.avng-dossier-section-block:last-child {
+    margin-bottom: 10px;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Section Headings */
 .avng-dossier-section-title {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.9rem;
     font-weight: 800;
     color: #5eff7a;
-    letter-spacing: 1.5px;
-    margin-top: 14px;
-    margin-bottom: 8px;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 14px;
     text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(94, 255, 122, 0.3);
 }
 
-/* Meta Data Grid inside Expanded Dossier */
+/* --------------------------------------------------------------------------
+   UNIFIED CONTENT BOXES (Reusable components for all sections)
+   -------------------------------------------------------------------------- */
+
 .avng-dossier-meta-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin: 16px 0;
-    padding: 12px 14px;
-    background: #181F29;
-    border: 1px solid rgba(130, 90, 255, 0.3);
+    margin: 0 0 14px 0;
+    padding: 14px 16px;
+    background: rgba(24, 31, 41, 0.95);
+    border: 1px solid rgba(94, 255, 122, 0.18);
     border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .avng-dossier-meta-cell {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: #b8c4db;
+    line-height: 1.4;
 }
 
 .avng-dossier-meta-cell strong {
     color: #ffffff;
 }
 
-/* Rules & Guidelines inside Expanded Dossier */
 .avng-dossier-rules-list {
-    margin: 8px 0 16px 0;
-    padding-left: 18px;
+    margin: 0 0 14px 0;
+    padding: 14px 16px 14px 32px;
+    background: rgba(24, 31, 41, 0.95);
+    border: 1px solid rgba(94, 255, 122, 0.18);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(0, 0, 0, 0.2);
     font-size: 0.92rem;
+    list-style-type: disc;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .avng-dossier-rules-list li {
     margin-bottom: 6px;
+    color: #d1e0f0;
 }
 
-/* Action Bar at Bottom of Expanded Folder */
-.avng-dossier-action-bar {
+.avng-dossier-rules-list li::marker {
+    color: #5eff7a;
+}
+
+.avng-dossier-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0 0 14px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.avng-dossier-contact-card {
     display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: rgba(24, 31, 41, 0.95);
+    border: 1px solid rgba(94, 255, 122, 0.18);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.avng-dossier-contact-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #5eff7a;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.avng-dossier-contact-phone {
+    font-family: 'Rajdhani', monospace;
+    font-size: 0.95rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.avng-dossier-section-block p {
+    margin: 0 0 14px 0;
+    padding: 14px 16px;
+    background: rgba(24, 31, 41, 0.95);
+    border: 1px solid rgba(94, 255, 122, 0.18);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(0, 0, 0, 0.2);
+    color: #d1e0f0;
+    line-height: 1.6;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   ACTION BAR — REGISTER NOW (left) + CLOSE (right)
+   -------------------------------------------------------------------------- */
+.avng-dossier-action-bar {
+    display: flex !important;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     gap: 14px;
-    padding-top: 16px;
-    margin-top: 12px;
-    border-top: 1px solid rgba(130, 90, 255, 0.25);
+    padding: 14px 0 16px 0;
+    margin-top: auto;
+    border-top: 1px solid rgba(94, 255, 122, 0.18);
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .btn-dossier-register {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 900;
     letter-spacing: 2px;
     color: #0b0e14;
@@ -938,46 +1199,129 @@ body.avng-modal-open .ave-nav {
 
 .btn-dossier-close {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     color: #ffffff;
-    background: rgba(24, 31, 41, 0.9);
-    border: 1px solid rgba(130, 90, 255, 0.5);
+    background: rgba(24, 31, 41, 0.95);
+    border: 1px solid rgba(94, 255, 122, 0.18);
     padding: 10px 20px;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.3s ease;
     text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .btn-dossier-close:hover {
-    background: rgba(130, 90, 255, 0.3);
-    border-color: rgba(130, 90, 255, 0.8);
-    box-shadow: 0 0 15px rgba(130, 90, 255, 0.4);
+    background: rgba(94, 255, 122, 0.1);
+    border-color: rgba(94, 255, 122, 0.5);
+    box-shadow: 0 0 15px rgba(94, 255, 122, 0.3);
+    color: #5eff7a;
 }
 
-/* Vertical Expansion Fallback for Mobile / Tablet */
+/* ==========================================================================
+   MOBILE / TABLET VERTICAL ACCORDION EXPANSION (< 992px)
+   ========================================================================== */
 @media (max-width: 991px) {
+
+    .avng-card-col.is-expanded {
+        z-index: 25;
+    }
+
     .avng-card-col.is-expanded .avng-card {
         flex-direction: column !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: auto !important;
+        overflow: visible !important;
     }
-    .avng-card-cover {
+
+    .avng-card-col.is-expanded .avng-card-cover {
         width: 100% !important;
         flex: 0 0 auto !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         border-right: none !important;
-        border-bottom: 1px solid rgba(130, 90, 255, 0.35) !important;
+        border-bottom: 1px solid rgba(94, 255, 122, 0.3) !important;
+        pointer-events: auto !important;
+        background: transparent !important;
     }
+
     .avng-card-dossier-panel {
-        width: 100% !important;
         border-left: none !important;
-        border-top: 1px solid rgba(94, 255, 122, 0.3) !important;
-        transform: translateY(-10px) !important;
+        transform: translateY(-12px) !important;
+        transition: opacity 350ms ease-in-out,
+                    transform 350ms ease-in-out !important;
     }
+
     .avng-card-col.is-expanded .avng-card-dossier-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        opacity: 1 !important;
         transform: translateY(0) !important;
+        border-top: 1px solid rgba(94, 255, 122, 0.3) !important;
+        border-left: none !important;
+        padding: 20px 16px 0 16px !important;
     }
+
+    .avng-card-col.is-expanded .avng-dossier-scroll-contents {
+        overflow-y: visible !important;
+        overflow-x: visible !important;
+        height: auto !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+    }
+
     .avng-dossier-meta-grid {
         grid-template-columns: 1fr;
     }
+    .avng-dossier-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .avng-card-col.is-expanded .avng-dossier-action-bar {
+        position: relative !important;
+        bottom: auto !important;
+        width: 100% !important;
+        padding: 16px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   FLAGSHIP EVENT ROUND DETAILS STYLING
+   -------------------------------------------------------------------------- */
+.avng-dossier-round-title {
+    font-family: 'Orbitron', 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-top: 0;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.avng-dossier-round-tagline {
+    font-family: 'Orbitron', 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #e2b714;
+    letter-spacing: 1.5px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.avng-dossier-round-desc {
+    color: #d1e0f0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
 }
