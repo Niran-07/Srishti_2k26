@@ -145,14 +145,14 @@
             opacity: 0;
         }
 
-        /* Hero BG — img6.jpg as requested */
+        /* Hero BG - img33.jpg as requested */
         .l1-smoke {
             z-index: 1;
-            background-image: url('assets/avengers theme/img6.jpg');
+            background-image: url('assets/avengers theme/img33.jpg');
             background-position: center 30%;
             background-size: cover;
             background-repeat: no-repeat;
-            filter: brightness(0.65);
+            filter: brightness(0.25) grayscale(0.5); /* Kept very dull */
             opacity: 1;
             /* visible immediately, no loader */
             animation: heroPan 25s infinite alternate ease-in-out;
@@ -161,11 +161,11 @@
 
         @keyframes heroPan {
             0% {
-                transform: scale(1) translate(0, 0);
+                transform: scale(1.05); /* Start slightly zoomed to prevent edge gaps */
             }
 
             100% {
-                transform: scale(1.05) translate(-1%, 1%);
+                transform: scale(1.15); /* Purely scale to avoid edge repetition glitches */
             }
         }
 
@@ -183,31 +183,24 @@
             overflow: hidden;
         }
 
-        /* 1. Common Dark Overlay Tint (Harmonizes color palettes across sections) */
+        /* 1. Professional Dark Gradient Overlay for perfect readability */
         .cinematic-bg::before,
         .section-bg::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 18, 0.45);
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 18, 0.85) 0%, rgba(10, 10, 18, 0.95) 100%);
             z-index: 1;
             pointer-events: none;
         }
 
-        /* 2. Responsive Top & Bottom Gradient Fade (Blends background images into a shared dark seam) */
+        /* 2. Responsive Top & Bottom seam blending */
         .cinematic-bg::after,
         .section-bg::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                linear-gradient(to bottom, #0a0a12 0%, transparent min(15vh, 180px), transparent calc(100% - min(15vh, 180px)), #0a0a12 100%);
+            inset: 0;
+            background: linear-gradient(to bottom, #0a0a12 0%, transparent min(15vh, 180px), transparent calc(100% - min(15vh, 180px)), #0a0a12 100%);
             z-index: 2;
             pointer-events: none;
         }
@@ -219,48 +212,33 @@
             z-index: 5;
         }
 
-        /* ---- Crisp, Well-Proportioned Section Backgrounds (Updated Assets) ---- */
-
-        /* 1. Initiative / About — space.jpg */
+        /* ---- High-Quality Backgrounds Professionally Placed ---- */
+        
         #about {
             background-image: url('assets/avengers theme/space.jpg');
-            background-size: cover;
-            background-position: center;
         }
 
-        /* 2. Workshops — img44.jpg */
         #workshops {
+            /* Highest quality image (1.3MB) for the most interactive section */
             background-image: url('assets/avengers theme/img44.jpg');
-            background-size: cover;
-            background-position: center center;
+            background-position: center top; 
         }
 
-        /* 3. Event Arenas — avengers_bg.jpg */
         #events {
             background-image: url('assets/avengers theme/avengers_bg.jpg');
-            background-size: cover;
-            background-position: center center;
         }
 
-        /* 4. FAQ — img3.avif */
         #faq {
-            background-image: url('assets/avengers theme/img3.avif');
-            background-size: cover;
-            background-position: center center;
+            background-image: url('assets/avengers theme/img4.webp');
         }
 
-        /* 5. Contacts & Sponsors — img22.jpg */
         #contact-section {
-            background-image: url('assets/avengers theme/img22.jpg');
-            background-size: cover;
-            background-position: center center;
+            background-image: url('assets/avengers theme/img11.jpg');
         }
 
-        /* 6. Footer & Map — img5.webp */
+        /* 6. Footer & Map */
         .footer {
             background-image: url('assets/avengers theme/img5.webp');
-            background-size: cover;
-            background-position: center center;
             background-attachment: scroll;
             border-top: none;
             padding-bottom: 4vh;
@@ -361,7 +339,7 @@
             z-index: 20;
             opacity: 1;
             visibility: visible;
-            background-image: url('assets/avengers theme/img6.jpg');
+            background-image: url('assets/avengers theme/img33.jpg');
             background-size: cover;
             background-position: center 30%;
             background-repeat: no-repeat;
@@ -659,6 +637,350 @@
             box-shadow: 0 30px 60px rgba(255, 43, 43, 0.3);
         }
 
+        /* ================================================================
+           WORKSHOP: VERTICAL EXPANDING PILLARS (Image 1 Style)
+        ================================================================ */
+        .ws-pillars {
+            display: flex;
+            height: 480px;
+            gap: 8px;
+        }
+
+        .ws-pillar {
+            position: relative;
+            flex: 1;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            min-width: 60px;
+        }
+
+        .ws-pillar.active {
+            flex: 5;
+        }
+
+        .ws-pillar-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .ws-pillar-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.45) saturate(0.6);
+            transition: filter 0.8s ease;
+            transform: scale(1.08);
+        }
+
+        .ws-pillar.active .ws-pillar-bg img {
+            filter: brightness(0.75) saturate(1.1);
+            transform: scale(1);
+        }
+
+        /* Vertical title — shown when collapsed */
+        .ws-pillar-vtitle {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.6);
+            padding: 20px 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .ws-pillar.active .ws-pillar-vtitle {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Expanded content — shown when active */
+        .ws-pillar-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 28px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, transparent 100%);
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+        }
+
+        .ws-pillar.active .ws-pillar-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ws-pillar-content h3 {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .ws-pillar-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .ws-pillar-btn {
+            display: inline-block;
+            font-family: var(--font-hud);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--accent-red);
+            border: 1px solid rgba(255,43,43,0.6);
+            padding: 8px 18px;
+            border-radius: 4px;
+            background: rgba(255,43,43,0.1);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .ws-pillar-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* Active border glow */
+        .ws-pillar.active {
+            box-shadow: 0 0 0 1px rgba(255,43,43,0.5), 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        /* ================================================================
+           ARENAS: STACKED TICKET CARDS (Image 2 Style)
+        ================================================================ */
+        .arena-tickets-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .arena-ticket-stack {
+            position: relative;
+            width: 520px;
+            height: 310px;
+            flex-shrink: 0;
+        }
+
+        /* Background stacked shadow cards */
+        .arena-ticket-stack::before,
+        .arena-ticket-stack::after {
+            content: '';
+            position: absolute;
+            right: -12px;
+            top: 8px;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            background: #1a1a2e;
+            z-index: 0;
+        }
+
+        .arena-ticket-stack::after {
+            right: -22px;
+            top: 16px;
+            background: #111127;
+        }
+
+        .arena-ticket {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        .arena-ticket:hover {
+            transform: translate(-6px, -6px) rotate(-1deg);
+            box-shadow: 0 35px 80px rgba(0,0,0,0.8), 0 0 30px rgba(0,240,255,0.15);
+        }
+
+        /* Colored tab strip on right edge (like real event tickets) */
+        .arena-ticket-tabs {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 52px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0 18px 18px 0;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .arena-ticket-tabs span {
+            flex: 1;
+        }
+
+        /* Image zone */
+        .arena-ticket-img {
+            width: calc(100% - 52px);
+            height: 175px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .arena-ticket-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .arena-ticket:hover .arena-ticket-img img {
+            transform: scale(1.05);
+        }
+
+        /* Info zone */
+        .arena-ticket-info {
+            background: #c9e8f7;
+            flex: 1;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: calc(100% - 52px);
+        }
+
+        .arena-ticket-info-left {
+            flex: 1;
+        }
+
+        .arena-ticket-name {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #0a0a1a;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .arena-ticket-meta {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .arena-ticket-date {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .arena-ticket-month {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .arena-ticket-day {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            font-weight: 900;
+            color: #0a0a1a;
+            line-height: 1;
+        }
+
+        /* Nav dots below */
+        .arena-ticket-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .arena-ticket-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .arena-ticket-dot.active {
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+        }
+
+        /* Sidebar text */
+        .arena-tickets-info {
+            flex: 1;
+        }
+
+        .arena-tickets-info .label {
+            font-family: var(--font-hud);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .arena-tickets-info h3 {
+            font-family: var(--font-head);
+            font-size: 2.2rem;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .arena-tickets-info p {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .arena-enter-link {
+            display: inline-block;
+            font-family: var(--font-hud);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 12px 26px;
+            border-radius: 4px;
+            background: rgba(0,240,255,0.08);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .arena-enter-link:hover {
+            background: var(--cyan);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0,240,255,0.4);
+        }
+
         /* Glass Cards (Workshops/Events) — slightly reduced card size */
         .grid-3 {
             display: grid;
@@ -918,8 +1240,6 @@
             <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
             <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png"
                     alt="IEEE SC Logo" /></a>
-            <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" style="height: 70px;" /></a>
-
         </div>
         <ul class="avng-desktop-nav__links">
             <li><a href="home.html" data-nav-id="home" class="avng-nav-active">Home</a></li>
@@ -1028,56 +1348,62 @@
             <div class="section-header" data-aos="fade-up">
                 <h2 class="section-title">HANDS-ON WORKSHOPS</h2>
             </div>
-            <div class="grid-3">
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="100"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/AI_on_the_edge.jpg" alt="AI"></div>
-                    <div class="card-content">
+
+            <div class="ws-pillars" data-aos="fade-up" id="wsPillars">
+                <div class="ws-pillar active" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/AI_on_the_edge.jpg" alt="AI"></div>
+                    <span class="ws-pillar-vtitle">AI ON THE EDGE</span>
+                    <div class="ws-pillar-content">
                         <h3>AI ON THE EDGE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                        <p>Explore edge computing and real-time AI on embedded systems.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="200"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/IOT.jpg" alt="IoT"></div>
-                    <div class="card-content">
-                        <h3>INTERNET OF THINGS (IoT)</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/IOT.jpg" alt="IoT"></div>
+                    <span class="ws-pillar-vtitle">IoT</span>
+                    <div class="ws-pillar-content">
+                        <h3>INTERNET OF THINGS</h3>
+                        <p>Connect sensors, actuators, and platforms in real-world smart solutions.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="300"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/PLC%26SCADA.jpeg" alt="PLC"></div>
-                    <div class="card-content">
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/PLC%26SCADA.jpeg" alt="PLC"></div>
+                    <span class="ws-pillar-vtitle">PLC & SCADA</span>
+                    <div class="ws-pillar-content">
                         <h3>PLC & SCADA</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                        <p>Master industrial automation with PLCs and SCADA systems.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="400"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/Prompt_Engineering.jpeg" alt="Prompt">
-                    </div>
-                    <div class="card-content">
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/Prompt_Engineering.jpeg" alt="Prompt"></div>
+                    <span class="ws-pillar-vtitle">PROMPT ENG.</span>
+                    <div class="ws-pillar-content">
                         <h3>PROMPT ENGINEERING</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                        <p>Craft effective prompts and master the art of communicating with AI.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="500"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/NanoVerse.jpeg" alt="NanoVerse"></div>
-                    <div class="card-content">
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/NanoVerse.jpeg" alt="NanoVerse"></div>
+                    <span class="ws-pillar-vtitle">NANOVERSE</span>
+                    <div class="ws-pillar-content">
                         <h3>NANOVERSE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                        <p>Dive into nanotechnology and materials science innovations.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="600"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB"></div>
-                    <div class="card-content">
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB"></div>
+                    <span class="ws-pillar-vtitle">MATLAB</span>
+                    <div class="ws-pillar-content">
                         <h3>MATLAB XPLORE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                        <p>Simulate, model, and analyse complex systems with MATLAB.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1088,41 +1414,54 @@
             <div class="section-header" data-aos="fade-up">
                 <h2 class="section-title">EXPLORE EVENT ARENAS</h2>
             </div>
-            <div class="grid-3">
-                <a href="event.html#tech-events" class="glass-card" data-aos="fade-up" data-aos-delay="100"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&crop=center"
-                            alt="Tech"></div>
-                    <div class="card-content">
-                        <h3>TECHNICAL ARENA</h3>
-                        <p>High-stakes algorithmic & hardware challenges</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
+
+            <div class="arena-tickets-wrap" data-aos="fade-up">
+                <!-- TICKET STACK -->
+                <div>
+                    <div class="arena-ticket-stack" id="arenaTicketStack">
+                        <!-- Shadow faux-cards (CSS ::before/::after) -->
+                        <!-- Front ticket -->
+                        <div class="arena-ticket" id="arenaTicket">
+                            <div class="arena-ticket-img">
+                                <img id="arenaTicketImg" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&h=400&fit=crop&crop=center" alt="Tech">
+                            </div>
+                            <div class="arena-ticket-info">
+                                <div class="arena-ticket-info-left">
+                                    <div class="arena-ticket-name" id="arenaTicketName">TECHNICAL ARENA</div>
+                                    <div class="arena-ticket-meta" id="arenaTicketMeta">High-stakes algorithmic &amp; hardware challenges</div>
+                                </div>
+                                <div class="arena-ticket-date">
+                                    <div class="arena-ticket-month">(MARCH)</div>
+                                    <div class="arena-ticket-month">2026</div>
+                                    <div class="arena-ticket-day">13</div>
+                                </div>
+                            </div>
+                            <!-- Color tabs on the right edge -->
+                            <div class="arena-ticket-tabs">
+                                <span style="background:#e63946"></span>
+                                <span style="background:#f4a261"></span>
+                                <span style="background:#2a9d8f"></span>
+                                <span style="background:#a8dadc"></span>
+                            </div>
+                        </div>
                     </div>
-                </a>
-                <a href="event.html#nontech-events" class="glass-card" data-aos="fade-up" data-aos-delay="200"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center"
-                            alt="NonTech"></div>
-                    <div class="card-content">
-                        <h3>NON-TECHNICAL ARENA</h3>
-                        <p>Strategic puzzles, banter, and creative ops</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
+                    <!-- Dots nav -->
+                    <div class="arena-ticket-dots">
+                        <div class="arena-ticket-dot active" onclick="switchArena(0)"></div>
+                        <div class="arena-ticket-dot" onclick="switchArena(1)"></div>
+                        <div class="arena-ticket-dot" onclick="switchArena(2)"></div>
                     </div>
-                </a>
-                <a href="event.html" class="glass-card" data-aos="fade-up" data-aos-delay="300"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://media.istockphoto.com/id/1316805164/photo/woman-play-3d-vr-game.webp?a=1&b=1&s=612x612&w=0&k=20&c=TLzAu-7ujfIqLBteUOkmVW9-JYY2TZgLDwk1bV0DQ24="
-                            alt="Gaming"></div>
-                    <div class="card-content">
-                        <h3>GAMING ARENA</h3>
-                        <p>Esports showdowns & intense VR battlegrounds</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
-                    </div>
-                </a>
+                </div>
+
+                <!-- Sidebar info -->
+                <div class="arena-tickets-info">
+                    <div class="label">SRISHTI 2K26 EVENT</div>
+                    <h3 id="arenaInfoTitle">TECHNICAL ARENA</h3>
+                    <p id="arenaInfoDesc">High-stakes algorithmic &amp; hardware challenges that push your engineering limits to the extreme.</p>
+                    <a href="event.html#tech-events" class="arena-enter-link" id="arenaInfoLink">ENTER ARENA ❯</a>
+                </div>
             </div>
+
         </div>
     </section>
 
@@ -1168,16 +1507,16 @@
             </div>
             <div class="contact-grid" data-aos="fade-up">
                 <div class="contact-card">
-                    <h4>Sindhu priya S - 23D246</h4><a href="tel:9080242324">+91 90802 42324</a>
+                    <h4>Arya T - 22D206</h4><a href="tel:9080242324">+91 90802 42324</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Abdul Faizudeen M - 23Z301</h4><a href="tel:8838602832">+91 88386 02832</a>
+                    <h4>Dileep Kumar E - 23E902</h4><a href="tel:8838602832">+91 88386 02832</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Rathika R - 23D238</h4><a href="tel:7676690680">+91 76766 90680</a>
+                    <h4>Tejaswini K - 22D248</h4><a href="tel:7676690680">+91 76766 90680</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Shakesh S - 23E639</h4><a href="tel:9384055070">+91 93840 55070</a>
+                    <h4>P Sadhikaa Sree - 22R228</h4><a href="tel:9384055070">+91 93840 55070</a>
                 </div>
             </div>
 
@@ -1379,6 +1718,107 @@
 
     <script src="js/desktop-nav.js"></script>
     <script src="js/avengers-interactions.js"></script>
+
+    <script>
+        /* ================================================================
+           WORKSHOP: VERTICAL EXPANDING PILLARS
+        ================================================================ */
+        function openPillar(el) {
+            // Remove active from all
+            document.querySelectorAll('.ws-pillar').forEach(p => p.classList.remove('active'));
+            // Add active to clicked
+            el.classList.add('active');
+        }
+
+        /* ================================================================
+           ARENAS: STACKED TICKET CARDS
+        ================================================================ */
+        const arenaData = [
+            {
+                name: "TECHNICAL ARENA",
+                meta: "High-stakes algorithmic & hardware challenges",
+                month: "(MARCH)",
+                year: "2026",
+                day: "13",
+                img: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&h=400&fit=crop&crop=center",
+                desc: "High-stakes algorithmic & hardware challenges that push your engineering limits to the extreme.",
+                link: "event.html#tech-events"
+            },
+            {
+                name: "NON-TECH ARENA",
+                meta: "Strategic puzzles, banter, and creative ops",
+                month: "(MARCH)",
+                year: "2026",
+                day: "14",
+                img: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&h=400&fit=crop&crop=center",
+                desc: "Strategic puzzles, banter, and creative ops that spark your imagination.",
+                link: "event.html#nontech-events"
+            },
+            {
+                name: "GAMING ARENA",
+                meta: "Esports showdowns & intense VR battlegrounds",
+                month: "(MARCH)",
+                year: "2026",
+                day: "15",
+                img: "https://media.istockphoto.com/id/1316805164/photo/woman-play-3d-vr-game.webp?a=1&b=1&s=612x612&w=0&k=20&c=TLzAu-7ujfIqLBteUOkmVW9-JYY2TZgLDwk1bV0DQ24=",
+                desc: "Esports showdowns & intense VR battlegrounds await the best of the best.",
+                link: "event.html"
+            }
+        ];
+
+        let currentArena = 0;
+        let isAnimatingArena = false;
+
+        function switchArena(idx) {
+            if (idx === currentArena || isAnimatingArena) return;
+            isAnimatingArena = true;
+
+            // Update dots
+            const dots = document.querySelectorAll('.arena-ticket-dot');
+            dots.forEach((dot, i) => {
+                if (i === idx) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+
+            const ticket = document.getElementById('arenaTicket');
+            
+            // Animate out
+            ticket.style.transform = "translate(-30px, -60px) rotate(-5deg) scale(0.95)";
+            ticket.style.opacity = "0";
+
+            setTimeout(() => {
+                // Update content
+                const data = arenaData[idx];
+                document.getElementById('arenaTicketImg').src = data.img;
+                document.getElementById('arenaTicketName').textContent = data.name;
+                document.getElementById('arenaTicketMeta').textContent = data.meta;
+                const monthEls = ticket.querySelectorAll('.arena-ticket-month');
+                monthEls[0].textContent = data.month;
+                monthEls[1].textContent = data.year;
+                ticket.querySelector('.arena-ticket-day').textContent = data.day;
+
+                document.getElementById('arenaInfoTitle').textContent = data.name;
+                document.getElementById('arenaInfoDesc').textContent = data.desc;
+                document.getElementById('arenaInfoLink').href = data.link;
+
+                // Animate in from other side
+                ticket.style.transition = "none";
+                ticket.style.transform = "translate(30px, 60px) rotate(5deg) scale(0.95)";
+                
+                // Force reflow
+                void ticket.offsetWidth;
+
+                ticket.style.transition = "transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s, box-shadow 0.4s";
+                ticket.style.transform = "translate(0, 0) rotate(0) scale(1)";
+                ticket.style.opacity = "1";
+
+                currentArena = idx;
+                setTimeout(() => {
+                    isAnimatingArena = false;
+                }, 600);
+            }, 300); // Wait for animate out
+        }
+    </script>
 </body>
 
 </html>
