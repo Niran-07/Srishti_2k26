@@ -43,10 +43,13 @@
   transform: translateX(-50%);
   width: 95%;
   max-width: 1400px;
+  height: 80px;
+  min-height: 80px;
+  box-sizing: border-box;
   z-index: 10000;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 30px;
+  padding: 0 30px;
   border-radius: 22px;
 
   /* Dark metallic glass panel */
@@ -79,6 +82,8 @@
   /* Smooth transitions for scroll effect */
   transition: background 0.35s ease,
               padding 0.35s ease,
+              height 0.35s ease,
+              min-height 0.35s ease,
               box-shadow 0.35s ease;
 }
 
@@ -132,7 +137,9 @@
 /* --- Scroll Effect ------------------------------------------- */
 .avng-desktop-nav.avng-nav-scrolled {
   background: rgba(7, 10, 8, 0.92);
-  padding: 10px 30px;
+  height: 66px;
+  min-height: 66px;
+  padding: 0 30px;
   box-shadow:
     0 8px 40px rgba(94, 255, 122, 0.08),
     0 1px 0 rgba(56, 217, 108, 0.12) inset;
@@ -149,16 +156,19 @@
   align-items: center;
   gap: 14px;
   flex-shrink: 0;
+  height: 100%;
 }
 
 .avng-desktop-nav__logos a {
   display: flex;
   align-items: center;
   text-decoration: none;
+  height: 100%;
 }
 
 .avng-desktop-nav__logos img {
-  height: 42px;
+  height: 40px;
+  max-height: 40px;
   width: auto;
   object-fit: contain;
   transition: transform 0.3s ease, filter 0.3s ease;
@@ -167,7 +177,8 @@
 
 /* Slightly larger sizing for 100 YRS logo */
 .avng-desktop-nav__logos img[src*="100 YRS"] {
-  height: 52px;
+  height: 48px;
+  max-height: 48px;
 }
 
 .avng-desktop-nav__logos img:hover {
@@ -404,5 +415,74 @@
 @media (max-width: 992px) {
   .avng-desktop-nav {
     display: none !important;
+  }
+}
+
+/* --- Mobile Top Logo Bar (visible ≤ 992px) ------------------- */
+.avng-mobile-top-bar {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .avng-mobile-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 540px);
+    padding: 8px 16px;
+    background: rgba(8, 14, 22, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 240, 255, 0.1);
+    z-index: 100;
+    box-sizing: border-box;
+  }
+
+  .avng-mobile-top-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .avng-mobile-top-bar a:active {
+    transform: scale(1.1);
+  }
+
+  .avng-mobile-top-bar img {
+    height: 28px;
+    max-height: 28px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  }
+
+  .avng-mobile-top-bar img[src*="100 YRS"] {
+    height: 34px;
+    max-height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avng-mobile-top-bar {
+    top: 10px;
+    padding: 6px 10px;
+    width: 95%;
+  }
+
+  .avng-mobile-top-bar img {
+    height: 24px;
+    max-height: 24px;
+  }
+
+  .avng-mobile-top-bar img[src*="100 YRS"] {
+    height: 30px;
+    max-height: 30px;
   }
 }

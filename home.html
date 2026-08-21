@@ -145,27 +145,31 @@
             opacity: 0;
         }
 
-        /* Hero BG — img6.jpg as requested */
+        /* Hero BG - img33.jpg as requested */
         .l1-smoke {
             z-index: 1;
-            background-image: url('assets/avengers theme/img6.jpg');
+            background-image: url('assets/avengers theme/img33.jpg');
             background-position: center 30%;
             background-size: cover;
             background-repeat: no-repeat;
-            filter: brightness(0.65);
+            filter: brightness(0.25) grayscale(0.5);
+            /* Kept very dull */
             opacity: 1;
             /* visible immediately, no loader */
-            animation: heroPan 25s infinite alternate ease-in-out;
+            animation: none !important;
+            transform: scale(1.05);
             transform-origin: center;
         }
 
         @keyframes heroPan {
             0% {
-                transform: scale(1) translate(0, 0);
+                transform: scale(1.05);
+                /* Start slightly zoomed to prevent edge gaps */
             }
 
             100% {
-                transform: scale(1.05) translate(-1%, 1%);
+                transform: scale(1.15);
+                /* Purely scale to avoid edge repetition glitches */
             }
         }
 
@@ -183,31 +187,24 @@
             overflow: hidden;
         }
 
-        /* 1. Common Dark Overlay Tint (Harmonizes color palettes across sections) */
+        /* 1. Professional Dark Gradient Overlay for perfect readability */
         .cinematic-bg::before,
         .section-bg::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 18, 0.45);
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 18, 0.55) 0%, rgba(10, 10, 18, 0.70) 100%);
             z-index: 1;
             pointer-events: none;
         }
 
-        /* 2. Responsive Top & Bottom Gradient Fade (Blends background images into a shared dark seam) */
+        /* 2. Responsive Top & Bottom seam blending */
         .cinematic-bg::after,
         .section-bg::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                linear-gradient(to bottom, #0a0a12 0%, transparent min(15vh, 180px), transparent calc(100% - min(15vh, 180px)), #0a0a12 100%);
+            inset: 0;
+            background: linear-gradient(to bottom, #0a0a12 0%, transparent min(15vh, 180px), transparent calc(100% - min(15vh, 180px)), #0a0a12 100%);
             z-index: 2;
             pointer-events: none;
         }
@@ -219,48 +216,51 @@
             z-index: 5;
         }
 
-        /* ---- Crisp, Well-Proportioned Section Backgrounds (Updated Assets) ---- */
+        /* ---- High-Quality Backgrounds Professionally Placed ---- */
 
-        /* 1. Initiative / About — space.jpg */
         #about {
             background-image: url('assets/avengers theme/space.jpg');
+            background-repeat: no-repeat;
             background-size: cover;
             background-position: center;
+            background-attachment: scroll;
         }
 
-        /* 2. Workshops — img44.jpg */
         #workshops {
             background-image: url('assets/avengers theme/img44.jpg');
+            background-repeat: no-repeat;
             background-size: cover;
-            background-position: center center;
+            background-position: center top;
+            background-attachment: scroll;
         }
 
-        /* 3. Event Arenas — avengers_bg.jpg */
         #events {
-            background-image: url('assets/avengers theme/avengers_bg.jpg');
+            background-image: url('assets/avengers theme/#avengers_bg.jpg');
+            background-repeat: no-repeat;
             background-size: cover;
-            background-position: center center;
+            background-position: center;
+            background-attachment: scroll;
         }
 
-        /* 4. FAQ — img3.avif */
         #faq {
-            background-image: url('assets/avengers theme/img3.avif');
+            background-image: url('assets/avengers theme/img66.jpeg');
+            background-repeat: no-repeat;
             background-size: cover;
-            background-position: center center;
+            background-position: center;
+            background-attachment: scroll;
         }
 
-        /* 5. Contacts & Sponsors — img22.jpg */
         #contact-section {
             background-image: url('assets/avengers theme/img22.jpg');
+            background-repeat: no-repeat;
             background-size: cover;
-            background-position: center center;
+            background-position: center;
+            background-attachment: scroll;
         }
 
-        /* 6. Footer & Map — img5.webp */
+        /* 6. Footer & Map */
         .footer {
             background-image: url('assets/avengers theme/img5.webp');
-            background-size: cover;
-            background-position: center center;
             background-attachment: scroll;
             border-top: none;
             padding-bottom: 4vh;
@@ -361,7 +361,7 @@
             z-index: 20;
             opacity: 1;
             visibility: visible;
-            background-image: url('assets/avengers theme/img6.jpg');
+            background-image: url('assets/avengers theme/img33.jpg');
             background-size: cover;
             background-position: center 30%;
             background-repeat: no-repeat;
@@ -416,6 +416,11 @@
             filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.6)) drop-shadow(0 0 20px rgba(0, 0, 0, 0.9));
             text-transform: uppercase;
             line-height: 1;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            transition: none !important;
+            animation: none !important;
         }
 
         /* Title animation removed */
@@ -427,12 +432,88 @@
         /* HUD Countdown */
         .hud-wrapper {
             position: relative;
-            padding: 20px 40px;
-            margin-bottom: 40px;
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
+            padding: 30px 40px;
+            margin: 0 auto 20px auto;
+            width: min(94%, 560px);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.8);
+            box-sizing: border-box;
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+            transition: none !important;
+            animation: none !important;
+        }
+
+        /* Registrations Opened Banner under Timer Section - Static display */
+        .hud-status-banner {
+            margin: 5px auto 25px auto;
+            width: min(92%, 400px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-hud, 'Orbitron', sans-serif);
+            font-size: clamp(0.75rem, 2.5vw, 0.95rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #5eff7a;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(94, 255, 122, 0.6), 0 0 24px rgba(94, 255, 122, 0.3);
+            background: rgba(10, 18, 14, 0.75);
+            border: 1px solid rgba(94, 255, 122, 0.45);
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 0 20px rgba(94, 255, 122, 0.25), inset 0 0 12px rgba(94, 255, 122, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            white-space: nowrap !important;
+            box-sizing: border-box;
+            transition: none !important;
+            animation: none !important;
+        }
+
+        .hud-status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #5eff7a;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #5eff7a, 0 0 20px #5eff7a;
+            transition: none !important;
+            animation: none !important;
+        }
+
+        @keyframes statusDotPulse {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.35);
+                opacity: 1;
+                box-shadow: 0 0 15px #5eff7a, 0 0 25px #5eff7a;
+            }
+
+            100% {
+                transform: scale(0.85);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes statusBannerGlow {
+            0% {
+                border-color: rgba(94, 255, 122, 0.35);
+                box-shadow: 0 0 14px rgba(94, 255, 122, 0.2);
+            }
+
+            100% {
+                border-color: rgba(94, 255, 122, 0.85);
+                box-shadow: 0 0 26px rgba(94, 255, 122, 0.5);
+            }
         }
 
         .hud-wrapper::before,
@@ -460,52 +541,73 @@
 
         .hud-header {
             position: absolute;
-            top: -12px;
+            top: -14px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--bg-deep);
-            padding: 0 15px;
-            font-family: var(--font-hud);
-            color: var(--accent-red);
-            font-size: 0.9rem;
+            background: var(--bg-deep, #020202);
+            padding: 2px 18px;
+            font-family: var(--font-hud, 'Orbitron', sans-serif);
+            color: var(--accent-red, #ff2b2b);
+            font-size: 0.85rem;
             letter-spacing: 4px;
             font-weight: 700;
+            white-space: nowrap !important;
+            border: 1px solid rgba(255, 43, 43, 0.3);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255, 43, 43, 0.3);
+            z-index: 10;
         }
 
         .hud-timer {
-            display: flex;
-            gap: 30px;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-around !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 12px;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         .hud-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            text-align: center !important;
             position: relative;
         }
 
         .hud-val {
-            font-family: var(--font-hud);
-            font-size: 3.5rem;
+            font-family: var(--font-hud, 'Orbitron', sans-serif);
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
             font-weight: 900;
             color: #fff;
             text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
             line-height: 1;
-            transition: 0.1s;
+            transition: none !important;
+            animation: none !important;
+            text-align: center;
         }
 
         .hud-lbl {
-            font-size: 0.8rem;
-            color: #666;
+            font-size: clamp(0.6rem, 2vw, 0.8rem);
+            color: #8a99ad;
             letter-spacing: 2px;
             margin-top: 8px;
-            font-family: var(--font-hud);
+            font-family: var(--font-hud, 'Orbitron', sans-serif);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
         }
 
         .tick-pulse {
-            animation: hudTick 0.1s ease-out;
-            text-shadow: 0 0 30px var(--accent-red), 0 0 50px #fff !important;
-            color: var(--accent-red);
+            animation: none !important;
+            transform: none !important;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5) !important;
+            color: #fff !important;
         }
 
         @keyframes hudTick {
@@ -659,6 +761,258 @@
             box-shadow: 0 30px 60px rgba(255, 43, 43, 0.3);
         }
 
+        /* ================================================================
+           WORKSHOP: VERTICAL EXPANDING PILLARS (Image 1 Style)
+        ================================================================ */
+        .ws-pillars {
+            display: flex;
+            height: 380px;
+            gap: 8px;
+        }
+
+        .ws-pillar {
+            position: relative;
+            flex: 1;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            min-width: 60px;
+        }
+
+        .ws-pillar.active {
+            flex: 5;
+        }
+
+        .ws-pillar-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .ws-pillar-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.62) saturate(0.8);
+            transition: filter 0.8s ease;
+            transform: scale(1.08);
+        }
+
+        .ws-pillar.active .ws-pillar-bg img {
+            filter: brightness(0.92) saturate(1.2);
+            transform: scale(1);
+        }
+
+        /* Vertical title — shown when collapsed */
+        .ws-pillar-vtitle {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 20px 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .ws-pillar.active .ws-pillar-vtitle {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Expanded content — shown when active */
+        .ws-pillar-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 28px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+        }
+
+        .ws-pillar.active .ws-pillar-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ws-pillar-content h3 {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .ws-pillar-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .ws-pillar-btn {
+            display: inline-block;
+            font-family: var(--font-hud);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 43, 43, 0.6);
+            padding: 8px 18px;
+            border-radius: 4px;
+            background: rgba(255, 43, 43, 0.1);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .ws-pillar-btn:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* Active border glow */
+        .ws-pillar.active {
+            box-shadow: 0 0 0 1px rgba(255, 43, 43, 0.5), 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* ================================================================
+           ARENAS: VERTICAL EXPANDING PILLARS (same as Workshops)
+        ================================================================ */
+        /* Arena pillars reuse all .ws-pillar* styles; these overrides
+           swap the accent from red to cyan for the arena context. */
+        .arena-pillars {
+            display: flex;
+            height: 380px;
+            gap: 8px;
+        }
+
+        .arena-pillar {
+            position: relative;
+            flex: 1;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            min-width: 60px;
+        }
+
+        .arena-pillar.active {
+            flex: 5;
+            box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.5), 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .arena-pillar-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .arena-pillar-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.62) saturate(0.8);
+            transition: filter 0.8s ease;
+            transform: scale(1.08);
+        }
+
+        .arena-pillar.active .arena-pillar-bg img {
+            filter: brightness(0.92) saturate(1.2);
+            transform: scale(1);
+        }
+
+        .arena-pillar-vtitle {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 20px 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .arena-pillar.active .arena-pillar-vtitle {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .arena-pillar-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 28px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+        }
+
+        .arena-pillar.active .arena-pillar-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .arena-pillar-content h3 {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .arena-pillar-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .arena-pillar-btn {
+            display: inline-block;
+            font-family: var(--font-hud);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            border: 1px solid rgba(0, 240, 255, 0.6);
+            padding: 8px 18px;
+            border-radius: 4px;
+            background: rgba(0, 240, 255, 0.1);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .arena-pillar-btn:hover {
+            background: var(--cyan);
+            color: #000;
+        }
+
         /* Glass Cards (Workshops/Events) — slightly reduced card size */
         .grid-3 {
             display: grid;
@@ -739,7 +1093,9 @@
             margin-bottom: 20px;
             cursor: pointer;
             border-left: 4px solid var(--gold);
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             position: relative;
             z-index: 1;
         }
@@ -763,7 +1119,7 @@
         }
 
         .faq-item.active {
-            background: rgba(0, 240, 255, 0.05);
+            background: rgba(0, 240, 255, 0.12);
             border-left-color: var(--cyan);
         }
 
@@ -880,7 +1236,8 @@
 
         @media (max-width: 992px) {
             .hero-title {
-                font-size: 3rem;
+                font-size: 3.2rem;
+                letter-spacing: 6px;
             }
 
             .about-grid {
@@ -889,6 +1246,201 @@
 
             .desktop-only {
                 display: none;
+            }
+
+            /* Mobile Accordion Flow for Workshops & Arenas */
+            .ws-pillars,
+            .arena-pillars {
+                display: flex !important;
+                flex-direction: column !important;
+                height: auto !important;
+                gap: 12px !important;
+                width: 100% !important;
+            }
+
+            .ws-pillar,
+            .arena-pillar {
+                width: 100% !important;
+                height: 70px !important;
+                min-width: 100% !important;
+                flex: none !important;
+                transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease !important;
+                border-radius: 12px !important;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+            }
+
+            .ws-pillar.active,
+            .arena-pillar.active {
+                height: 250px !important;
+                flex: none !important;
+            }
+
+            /* Horizontal title when collapsed on mobile */
+            .ws-pillar-vtitle,
+            .arena-pillar-vtitle {
+                writing-mode: horizontal-tb !important;
+                text-orientation: initial !important;
+                font-size: 1.05rem !important;
+                letter-spacing: 2px !important;
+                position: absolute !important;
+                inset: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                padding: 0 20px !important;
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+                z-index: 5 !important;
+                background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 100%) !important;
+                opacity: 1 !important;
+                transition: opacity 0.3s ease !important;
+            }
+
+            /* Add expand indicator icon on the right of title in collapsed state */
+            .ws-pillar-vtitle::after,
+            .arena-pillar-vtitle::after {
+                content: '❯' !important;
+                font-size: 0.9rem !important;
+                transition: transform 0.3s ease !important;
+                color: var(--accent-red) !important;
+            }
+
+            .arena-pillar-vtitle::after {
+                color: var(--cyan) !important;
+            }
+
+            .ws-pillar.active .ws-pillar-vtitle,
+            .arena-pillar.active .arena-pillar-vtitle {
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+
+            /* Expanded content on mobile */
+            .ws-pillar-content,
+            .arena-pillar-content {
+                padding: 20px 20px !important;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 80%, transparent 100%) !important;
+            }
+
+            .ws-pillar-content h3,
+            .arena-pillar-content h3 {
+                font-size: 1.35rem !important;
+                margin-bottom: 6px !important;
+            }
+
+            .ws-pillar-content p,
+            .arena-pillar-content p {
+                font-size: 0.88rem !important;
+                line-height: 1.4 !important;
+                margin-bottom: 12px !important;
+                display: -webkit-box !important;
+                -webkit-line-clamp: 2 !important;
+                -webkit-box-orient: vertical !important;
+                overflow: hidden !important;
+            }
+
+            .ws-pillar-btn,
+            .arena-pillar-btn {
+                padding: 6px 14px !important;
+                font-size: 0.7rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 75px;
+                padding-bottom: 30px;
+                min-height: auto;
+            }
+
+            .hero-title-container {
+                padding: 10px 16px;
+                margin-bottom: 15px;
+            }
+
+            .hero-title {
+                font-size: 2.3rem;
+                letter-spacing: 4px;
+            }
+
+            .hud-wrapper {
+                padding: 24px 10px 18px 10px !important;
+                width: 94% !important;
+                margin-bottom: 12px !important;
+            }
+
+            .hud-header {
+                font-size: 0.72rem !important;
+                letter-spacing: 2.5px !important;
+                padding: 2px 12px !important;
+            }
+
+            .hud-timer {
+                gap: 4px !important;
+            }
+
+            .hud-val {
+                font-size: clamp(1.4rem, 6vw, 2.2rem) !important;
+            }
+
+            .hud-lbl {
+                font-size: clamp(0.55rem, 2.4vw, 0.68rem) !important;
+                letter-spacing: 1px !important;
+                margin-top: 4px !important;
+            }
+
+            .hud-status-banner {
+                font-size: clamp(0.68rem, 3vw, 0.82rem) !important;
+                letter-spacing: 1px !important;
+                padding: 6px 14px !important;
+                width: 92% !important;
+                margin-bottom: 20px !important;
+            }
+
+            .section-title {
+                font-size: 2.0rem !important;
+                letter-spacing: 3px !important;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr !important;
+                gap: 25px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+
+            .hud-wrapper {
+                padding: 20px 8px 14px 8px !important;
+            }
+
+            .hud-timer {
+                gap: 2px !important;
+            }
+
+            .hud-status-banner {
+                font-size: 0.68rem !important;
+                letter-spacing: 0.5px !important;
+                padding: 6px 10px !important;
+            }
+
+            .section-title {
+                font-size: 1.5rem !important;
+                letter-spacing: 1.5px !important;
+            }
+
+            .footer-links a {
+                display: inline-block;
+                margin: 6px 10px;
+                font-size: 0.8rem;
             }
         }
     </style>
@@ -918,8 +1470,7 @@
             <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
             <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png"
                     alt="IEEE SC Logo" /></a>
-            <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" style="height: 70px;" /></a>
-
+            <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" /></a>
         </div>
         <ul class="avng-desktop-nav__links">
             <li><a href="home.html" data-nav-id="home" class="avng-nav-active">Home</a></li>
@@ -927,7 +1478,7 @@
             <li><a href="workshop.html#workshop" data-nav-id="workshop">Workshop</a></li>
             <li><a href="workshop.html#paperpresentation" data-nav-id="paperpresentation">Paper Presentation</a></li>
             <li><a href="workshop.html#flagship" data-nav-id="flagship">Flagship</a></li>
-            <li><a href="#contact" data-nav-id="contact">Contact</a></li>
+            <li><a href="home.html#contact" data-nav-id="contact">Contact</a></li>
             <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap" target="_blank">Campus Map</a></li>
         </ul>
         <div class="avng-desktop-nav__register">
@@ -935,17 +1486,26 @@
         </div>
     </nav>
 
+    <!-- Mobile Top Logo Bar (visible ≤992px) -->
+    <div class="avng-mobile-top-bar">
+        <a href="https://www.psgtech.edu/" target="_blank"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
+        <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
+        <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png"
+                alt="IEEE SC Logo" /></a>
+        <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" /></a>
+    </div>
+
     <!-- Mobile Navigation (visible ≤992px) -->
     <header>
         <nav class="ave-nav">
-            <div class="logo-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)"
+            <button type="button" class="logo-icon" id="aveScrollTop" aria-label="Scroll to top" title="Scroll to top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 22V8"></path>
+                    <path d="M12 18V8"></path>
                     <path d="M8 12l4-4 4 4"></path>
                 </svg>
-            </div>
+            </button>
             <p class="menu-text">MENU</p>
             <button class="ave-hamburger" aria-label="Toggle menu" id="aveMenuToggle">
                 <span></span><span></span><span></span>
@@ -963,32 +1523,30 @@
             <div class="hud-header">MISSION TIMER</div>
             <div class="hud-timer">
                 <div class="hud-box">
-                    <div class="hud-val" id="t-days">00</div>
+                    <div class="hud-val" id="t-days">53</div>
                     <div class="hud-lbl">DAYS</div>
                 </div>
                 <div class="hud-box">
-                    <div class="hud-val" id="t-hours">00</div>
+                    <div class="hud-val" id="t-hours">10</div>
                     <div class="hud-lbl">HOURS</div>
                 </div>
                 <div class="hud-box">
-                    <div class="hud-val" id="t-mins">00</div>
+                    <div class="hud-val" id="t-mins">01</div>
                     <div class="hud-lbl">MINS</div>
                 </div>
                 <div class="hud-box">
-                    <div class="hud-val" id="t-secs">00</div>
+                    <div class="hud-val" id="t-secs">23</div>
                     <div class="hud-lbl">SECS</div>
                 </div>
             </div>
         </div>
 
-        <div class="btn-container">
-            <a href="#about" class="btn-stark" data-sfx="hover">
-                <div class="btn-stark-inner"></div> ACCESS DOSSIER
-            </a>
-            <a href="register.html" class="btn-stark" data-sfx="hover" style="color: var(--accent-red);">
-                <div class="btn-stark-inner"></div> ASSEMBLE NOW
-            </a>
+        <div class="hud-status-banner" id="hud-status-banner">
+            <span class="hud-status-dot"></span>
+            <span class="hud-status-text">The Registerations Opened...</span>
         </div>
+
+
 
 
     </section>
@@ -1028,56 +1586,68 @@
             <div class="section-header" data-aos="fade-up">
                 <h2 class="section-title">HANDS-ON WORKSHOPS</h2>
             </div>
-            <div class="grid-3">
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="100"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/AI_on_the_edge.jpg" alt="AI"></div>
-                    <div class="card-content">
-                        <h3>AI ON THE EDGE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+
+            <div class="ws-pillars" data-aos="fade-up" id="wsPillars">
+                <div class="ws-pillar active" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-1.jpg"
+                            alt="From Pixels to Intelligence"></div>
+                    <span class="ws-pillar-vtitle">From Pixels to Intelligence</span>
+                    <div class="ws-pillar-content">
+                        <h3>From Pixels to Intelligence</h3>
+                        <p>Hands-on Computer Vision using OpenCV & YOLO</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="200"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/IOT.jpg" alt="IoT"></div>
-                    <div class="card-content">
-                        <h3>INTERNET OF THINGS (IoT)</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-2.jpg" alt="Powering Future Mobility">
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="300"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/PLC%26SCADA.jpeg" alt="PLC"></div>
-                    <div class="card-content">
-                        <h3>PLC & SCADA</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                    <span class="ws-pillar-vtitle">Powering Future Mobility</span>
+                    <div class="ws-pillar-content">
+                        <h3>Powering Future Mobility</h3>
+                        <p>Hands-on EV Electronics PCB Design using KiCad</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="400"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/Prompt_Engineering.jpeg" alt="Prompt">
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-3.png"
+                            alt="Automotive ECU Development"></div>
+                    <span class="ws-pillar-vtitle">Automotive ECU Development</span>
+                    <div class="ws-pillar-content">
+                        <h3>Automotive ECU Development</h3>
+                        <p>Hands-on Workshop on Automotive ECU Development using Simulink.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                    <div class="card-content">
-                        <h3>PROMPT ENGINEERING</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-5.jpeg"
+                            alt="TinyML & Edge AI on ESP32"></div>
+                    <span class="ws-pillar-vtitle">TinyML & Edge AI on ESP32</span>
+                    <div class="ws-pillar-content">
+                        <h3>TinyML & Edge AI on ESP32</h3>
+                        <p>Learn how TinyML and Edge AI power the future of smart devices using ESP32. </p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="500"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/NanoVerse.jpeg" alt="NanoVerse"></div>
-                    <div class="card-content">
-                        <h3>NANOVERSE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-6.JPG"
+                            alt="V2X Communication Technologies"></div>
+                    <span class="ws-pillar-vtitle">V2X Communication Technologies</span>
+                    <div class="ws-pillar-content">
+                        <h3>V2X Communication Technologies</h3>
+                        <p>Explore V2X communication technologies that power the next generation of connected,
+                            intelligent vehicles.</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
-                <a href="workshop.html#workshop" class="glass-card" data-aos="fade-up" data-aos-delay="600"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img src="assets/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB"></div>
-                    <div class="card-content">
-                        <h3>MATLAB XPLORE</h3>
-                        <span class="card-btn">ENROLL NOW ❯</span>
+                </div>
+                <div class="ws-pillar" onclick="openPillar(this)">
+                    <div class="ws-pillar-bg"><img src="assets/Workshop/workshop-7.png" alt="ROS 2 Jazzy"></div>
+                    <span class="ws-pillar-vtitle">ROS 2 Jazzy</span>
+                    <div class="ws-pillar-content">
+                        <h3>ROS 2 Jazzy</h3>
+                        <p>From Simulation Foundations to TurtleBot3</p>
+                        <a href="workshop.html#workshop" class="ws-pillar-btn">ENROLL NOW ❯</a>
                     </div>
-                </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1088,41 +1658,67 @@
             <div class="section-header" data-aos="fade-up">
                 <h2 class="section-title">EXPLORE EVENT ARENAS</h2>
             </div>
-            <div class="grid-3">
-                <a href="event.html#tech-events" class="glass-card" data-aos="fade-up" data-aos-delay="100"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&crop=center"
-                            alt="Tech"></div>
-                    <div class="card-content">
-                        <h3>TECHNICAL ARENA</h3>
-                        <p>High-stakes algorithmic & hardware challenges</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
+
+            <div class="arena-pillars" data-aos="fade-up" id="arenaPillars">
+                <div class="arena-pillar active" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/Tech_1.png" alt="TECH NEXUS"></div>
+                    <span class="arena-pillar-vtitle">TECHNICAL</span>
+                    <div class="arena-pillar-content">
+                        <h3>TECH NEXUS</h3>
+                        <p>Connecting ideas. Creating impact</p>
+                        <a href="event.html#tech-events" class="arena-pillar-btn">ENTER ARENA ❯</a>
                     </div>
-                </a>
-                <a href="event.html#nontech-events" class="glass-card" data-aos="fade-up" data-aos-delay="200"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center"
-                            alt="NonTech"></div>
-                    <div class="card-content">
-                        <h3>NON-TECHNICAL ARENA</h3>
-                        <p>Strategic puzzles, banter, and creative ops</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
+                </div>
+                <div class="arena-pillar" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/1.jpeg" alt="CASE ZERO : THE FINAL VERDICT">
                     </div>
-                </a>
-                <a href="event.html" class="glass-card" data-aos="fade-up" data-aos-delay="300"
-                    style="text-decoration:none;">
-                    <div class="card-img-container"><img
-                            src="https://media.istockphoto.com/id/1316805164/photo/woman-play-3d-vr-game.webp?a=1&b=1&s=612x612&w=0&k=20&c=TLzAu-7ujfIqLBteUOkmVW9-JYY2TZgLDwk1bV0DQ24="
-                            alt="Gaming"></div>
-                    <div class="card-content">
-                        <h3>GAMING ARENA</h3>
-                        <p>Esports showdowns & intense VR battlegrounds</p>
-                        <span class="card-btn">ENTER ARENA ❯</span>
+                    <span class="arena-pillar-vtitle">NON-TECH</span>
+                    <div class="arena-pillar-content">
+                        <h3>CASE ZERO : THE FINAL VERDICT</h3>
+                        <p>Unite. Celebrate. Shine</p>
+                        <a href="event.html#nontech-events" class="arena-pillar-btn">ENTER ARENA ❯</a>
                     </div>
-                </a>
+                </div>
+                <div class="arena-pillar" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/marvel.jpg" alt="MARVEL ROYALE"></div>
+                    <span class="arena-pillar-vtitle">GAMING</span>
+                    <div class="arena-pillar-content">
+                        <h3>MARVEL ROYALE</h3>
+                        <p>Play Smart. Invest Wisely. Save the Market.</p>
+                        <a href="event.html" class="arena-pillar-btn">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+                <!-- Placeholders — update with actual event content -->
+                <div class="arena-pillar" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/FLAGSHIP2.jpg" alt="VisionX"></div>
+                    <span class="arena-pillar-vtitle">FLAGSHIP</span>
+                    <div class="arena-pillar-content">
+                        <h3>VisionX</h3>
+                        <p>Where Ideas Meet Impact</p>
+                        <a href="workshop.html#flagship" class="arena-pillar-btn">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+                <div class="arena-pillar" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/pp1.jpg" alt="VoltIQ 2026"></div>
+                    <span class="arena-pillar-vtitle">PAPER PRESENTATION</span>
+                    <div class="arena-pillar-content">
+                        <h3>VoltIQ 2026</h3>
+                        <p>Charge Ahead: Innovations in EV and Smart Technology</p>
+                        <a href="workshop.html#paperpresentation" class="arena-pillar-btn">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+                <div class="arena-pillar" onclick="openArenaPillar(this)">
+                    <div class="arena-pillar-bg"><img src="assets/workshop/bot_blitz.jpeg" alt="BOT BLITZ"></div>
+                    <span class="arena-pillar-vtitle">BOT EVENTS</span>
+                    <div class="arena-pillar-content">
+                        <h3>BOT BLITZ</h3>
+                        <p>One Bot. Two Challenges. One Champion</p>
+                        <a href="workshop.html#workshop" class="arena-pillar-btn">ENTER ARENA ❯</a>
+                    </div>
+                </div>
             </div>
+
+
         </div>
     </section>
 
@@ -1168,16 +1764,16 @@
             </div>
             <div class="contact-grid" data-aos="fade-up">
                 <div class="contact-card">
-                    <h4>Sindhu priya S - 23D246</h4><a href="tel:9080242324">+91 90802 42324</a>
+                    <h4>Sindhu Piriya S - 23D246</h4><a href="tel:7904724065">+91 79047 24065</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Abdul Faizudeen M - 23Z301</h4><a href="tel:8838602832">+91 88386 02832</a>
+                    <h4>Abdul Faizudeen M - 23Z301</h4><a href="tel:7598676710">+91 75986 76710</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Rathika R - 23D238</h4><a href="tel:7676690680">+91 76766 90680</a>
+                    <h4>Rathika R - 23D238</h4><a href="tel:8248934100">+91 82489 34100</a>
                 </div>
                 <div class="contact-card">
-                    <h4>Shakesh S - 23E639</h4><a href="tel:9384055070">+91 93840 55070</a>
+                    <h4>Shakesh S - 23E639</h4><a href="tel:7845185634">+91 78451 85634</a>
                 </div>
             </div>
 
@@ -1256,7 +1852,7 @@
         /* HUD Countdown */
         let lastSec = -1;
         function updateHUD() {
-            const diff = new Date("October 11, 2025 09:00:00").getTime() - new Date().getTime();
+            const diff = new Date("August 11, 2026 15:35:00").getTime() - new Date().getTime();
             if (diff <= 0) return;
             const d = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
             const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
@@ -1295,12 +1891,9 @@
                 .set("#navbar", { visibility: "visible" })
                 .to("#navbar", { opacity: 1, duration: 0.8 }, "-=1.0")
 
-                // Reveal Hero
+                // Reveal Hero instantly
                 .set(".hero", { visibility: "visible" })
-                .to(".hero", { opacity: 1, duration: 0 }, "-=0.8")
-                .fromTo("#srishti-text", { scale: 2.5, opacity: 0, filter: "blur(20px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "bounce.out" }, "-=0.8")
-                .fromTo(".hud-wrapper", { y: -40, opacity: 0, rotationX: 90 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.9, ease: "back.out(1.7)" }, "-=0.2")
-                .fromTo(".btn-stark", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: "power2.out" }, "-=0.5");
+                .to(".hero", { opacity: 1, duration: 0 });
 
             setInterval(() => { gsap.fromTo("#sweep", { x: "-100vw", opacity: 0 }, { x: "250vw", opacity: 1, duration: 2, ease: "power2.inOut" }); }, 15000);
         });
@@ -1379,6 +1972,111 @@
 
     <script src="js/desktop-nav.js"></script>
     <script src="js/avengers-interactions.js"></script>
+
+    <script>
+        /* ================================================================
+           WORKSHOP & ARENA: PILLARS ACCORDION TOGGLE
+        ================================================================ */
+        function openPillar(el) {
+            const wasActive = el.classList.contains('active');
+            document.querySelectorAll('.ws-pillar').forEach(p => p.classList.remove('active'));
+            if (!wasActive) {
+                el.classList.add('active');
+            }
+        }
+
+        function openArenaPillar(el) {
+            const wasActive = el.classList.contains('active');
+            document.querySelectorAll('#arenaPillars .arena-pillar').forEach(p => p.classList.remove('active'));
+            if (!wasActive) {
+                el.classList.add('active');
+            }
+        }
+
+        // Mission Timer logic — calculated immediately on load with no 1-second interval delay
+        document.addEventListener("DOMContentLoaded", function () {
+            const targetDate = new Date("October 10, 2026 09:00:00").getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    const statusBanner = document.getElementById('hud-status-banner');
+                    if (statusBanner) statusBanner.style.display = 'none';
+
+                    const hudWrapper = document.querySelector('.hud-wrapper');
+                    if (hudWrapper) {
+                        // Inject keyframe animation styles once
+                        if (!document.getElementById('event-started-styles')) {
+                            const styleEl = document.createElement('style');
+                            styleEl.id = 'event-started-styles';
+                            styleEl.textContent = `
+                                .event-date-line {
+                                    font-family: 'Orbitron', sans-serif;
+                                    font-size: 2.7rem;
+                                    font-weight: 700;
+                                    letter-spacing: 6px;
+                                    white-space: nowrap;
+                                    background: linear-gradient(90deg, #ffffff 0%, #cccccc 30%, #00f0ff 60%, #ffffff 100%);
+                                    background-size: 200% auto;
+                                    -webkit-background-clip: text;
+                                    -webkit-text-fill-color: transparent;
+                                    text-align: center;
+                                }
+                                .event-started-banner {
+                                    font-family: var(--font-title, 'Orbitron', sans-serif);
+                                    font-size: 2rem;
+                                    font-weight: 700;
+                                    letter-spacing: 6px;
+                                    white-space: nowrap;
+                                    text-transform: uppercase;
+                                    background: linear-gradient(to bottom, #ffffff 0%, #00f0ff 100%);
+                                    -webkit-background-clip: text;
+                                    -webkit-text-fill-color: transparent;
+                                    text-align: center;
+                                    margin-top: 18px;
+                                }
+                            `;
+                            document.head.appendChild(styleEl);
+                        }
+
+                        hudWrapper.innerHTML = `
+                            <div class="event-date-line">OCTOBER &nbsp; 11 &amp; 12</div>
+                        `;
+
+                        if (!document.getElementById('event-started-el')) {
+                            const banner = document.createElement('div');
+                            banner.id = 'event-started-el';
+                            banner.className = 'event-started-banner';
+                            banner.innerHTML = `<i class="confetti-icon">🎉</i> THE EVENT HAS STARTED! <i class="confetti-icon">🎉</i>`;
+                            hudWrapper.parentNode.insertBefore(banner, hudWrapper.nextSibling);
+                        }
+                    }
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const dEl = document.getElementById("t-days");
+                const hEl = document.getElementById("t-hours");
+                const mEl = document.getElementById("t-mins");
+                const sEl = document.getElementById("t-secs");
+
+                if (dEl) dEl.innerText = days.toString().padStart(2, '0');
+                if (hEl) hEl.innerText = hours.toString().padStart(2, '0');
+                if (mEl) mEl.innerText = minutes.toString().padStart(2, '0');
+                if (sEl) sEl.innerText = seconds.toString().padStart(2, '0');
+            }
+
+            // Run immediately on load so timer box displays values instantly without delay
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        });
+    </script>
 </body>
 
 </html>

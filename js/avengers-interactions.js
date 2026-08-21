@@ -368,4 +368,20 @@
     });
   })();
 
+  /* ==========================================================
+     8. SCROLL TO TOP (Mobile Nav Arrow Button)
+     ========================================================== */
+  (function initScrollToTop() {
+    var scrollBtns = document.querySelectorAll('.logo-icon, #aveScrollTop');
+    scrollBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+  })();
+
 })();

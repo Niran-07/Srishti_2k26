@@ -24,6 +24,137 @@
     <!-- <link rel="stylesheet" href="css/loader.css"> -->
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/desktop-nav.css" />
+    <link rel="stylesheet" href="css/avengers-theme.css">
+
+    <!-- Mobile-only fixes: section titles, card order, close button -->
+    <style>
+      /* Hero Title Word Stacking & Alignment */
+      .hero-word {
+        display: block !important;
+        white-space: nowrap !important;
+      }
+
+      .hero-word span {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: letter 0.2s forwards;
+      }
+
+      .hero-word span:nth-child(1) { animation-delay: .05s; }
+      .hero-word span:nth-child(2) { animation-delay: .1s; }
+      .hero-word span:nth-child(3) { animation-delay: .15s; }
+      .hero-word span:nth-child(4) { animation-delay: .2s; }
+      .hero-word span:nth-child(5) { animation-delay: .25s; }
+      .hero-word span:nth-child(6) { animation-delay: .3s; }
+      .hero-word span:nth-child(7) { animation-delay: .35s; }
+      .hero-word span:nth-child(8) { animation-delay: .4s; }
+      .hero-word span:nth-child(9) { animation-delay: .45s; }
+      .hero-word span:nth-child(10) { animation-delay: .5s; }
+      .hero-word span:nth-child(11) { animation-delay: .55s; }
+      .hero-word span:nth-child(12) { animation-delay: .6s; }
+      .hero-word span:nth-child(13) { animation-delay: .65s; }
+
+      @media (max-width: 992px) {
+        /* 1. Fix section hero titles wrapping awkwardly on mobile */
+        .hero-text h1.hero-title,
+        .hero-text h1.hero-title1,
+        h1.hero-title,
+        h1.hero-title1 {
+          font-size: clamp(2rem, 9.5vw, 3.5rem) !important;
+          letter-spacing: 3px !important;
+          line-height: 1.15 !important;
+          word-break: keep-all !important;
+          overflow-wrap: normal !important;
+        }
+
+        /* 2. Event cards: image ABOVE description on mobile */
+        .event-row-front > .row {
+          display: flex !important;
+          flex-direction: column-reverse !important;
+        }
+
+        /* 3. Clean 2-button layout for Mobile Dossier Modals */
+        .reg-btn,
+        .dossier-info-col .reg-btn,
+        center.reg-btn {
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 12px !important;
+          width: 100% !important;
+          margin-top: 1.5rem !important;
+          margin-bottom: 0.5rem !important;
+          padding: 0 !important;
+          position: relative !important;
+          z-index: 100 !important;
+          text-align: center !important;
+        }
+
+        /* Enforce identical twin design (height, shape, typography) for both buttons */
+        .reg-btn .submitBtn,
+        .reg-btn .mobile-close-btn,
+        .mobile-close-btn {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          flex: 1 1 0px !important;
+          max-width: 140px !important;
+          min-width: 110px !important;
+          height: 42px !important;
+          padding: 0 0.8rem !important;
+          border-radius: 50px !important;
+          font-family: 'Poppins', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: 0.85rem !important;
+          letter-spacing: 1.2px !important;
+          text-transform: uppercase !important;
+          text-align: center !important;
+          line-height: 1 !important;
+          margin: 0 !important;
+          position: static !important;
+          transform: none !important;
+          animation: none !important;
+          box-sizing: border-box !important;
+          cursor: pointer !important;
+          white-space: nowrap !important;
+          vertical-align: middle !important;
+        }
+
+        /* Register button override on mobile */
+        .reg-btn .submitBtn {
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Mobile Close button matching twin design */
+        .mobile-close-btn {
+          background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
+          color: #ffffff !important;
+          border: 1.5px solid #f87171 !important;
+          box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35) !important;
+        }
+
+        .mobile-close-btn:hover,
+        .mobile-close-btn:active {
+          background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+          border-color: #ffffff !important;
+          box-shadow: 0 0 20px rgba(239, 68, 68, 0.7) !important;
+        }
+
+        /* Add body padding for fixed bottom nav */
+        body {
+          padding-bottom: 80px;
+        }
+      }
+
+      /* Hide mobile close button on desktop */
+      @media (min-width: 993px) {
+        .mobile-close-btn {
+          display: none !important;
+        }
+      }
+    </style>
 
 
     <link rel="icon" href="assets/SRiSHTi-logo.png">
@@ -212,7 +343,7 @@
     </script>
 </head>
 
-<body>
+<body data-avengers-theme>
     <div class="loading">
         <span class="loader"></span>
     </div>
@@ -339,29 +470,52 @@
             </div>
         </section> -->
         <!-- Desktop Navigation (visible ≥993px) -->
-        <nav class="avng-desktop-nav" data-active="events">
+        <nav class="avng-desktop-nav" id="navbar" data-active="events">
             <div class="avng-desktop-nav__logos">
-                <a href="https://www.psgtech.edu/"><img src="./assets/psg_logo.png" alt="PSG Logo" /></a>
-                <a href="https://www.ieee.org/"><img src="./assets/ieee_logo.png" alt="IEEE Logo" /></a>
-                <a href="https://www.psgtech.edu/dept/ece/ieee/"><img src="./assets/ieee_logo_sc.png"
-                        alt="IEEE SC Logo" /></a>
-                <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" style="height: 70px;" /></a>
-
+                <a href="https://www.psgtech.edu/" target="_blank"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
+                <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
+                <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png" alt="IEEE SC Logo" /></a>
+                <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" /></a>
             </div>
             <ul class="avng-desktop-nav__links">
                 <li><a href="home.html" data-nav-id="home">Home</a></li>
-                <li><a href="event.html" data-nav-id="events">Events</a></li>
+                <li><a href="event.html" data-nav-id="events" class="avng-nav-active">Events</a></li>
                 <li><a href="workshop.html#workshop" data-nav-id="workshop">Workshop</a></li>
-                <li><a href="workshop.html#paperpresentation" data-nav-id="paperpresentation">Paper
-                        Presentation</a></li>
+                <li><a href="workshop.html#paperpresentation" data-nav-id="paperpresentation">Paper Presentation</a></li>
                 <li><a href="workshop.html#flagship" data-nav-id="flagship">Flagship</a></li>
                 <li><a href="home.html#contact" data-nav-id="contact">Contact</a></li>
-                <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap">Campus Map</a></li>
+                <li><a href="https://3d-test-sepia.vercel.app/" data-nav-id="campusmap" target="_blank">Campus Map</a></li>
             </ul>
             <div class="avng-desktop-nav__register">
                 <a href="register.html">Register Now</a>
             </div>
         </nav>
+
+        <!-- Mobile Top Logo Bar (visible ≤992px) -->
+        <div class="avng-mobile-top-bar">
+            <a href="https://www.psgtech.edu/" target="_blank"><img src="assets/psg_logo.png" alt="PSG Logo" /></a>
+            <a href="https://www.ieee.org/" target="_blank"><img src="assets/ieee_logo.png" alt="IEEE Logo" /></a>
+            <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank"><img src="assets/ieee_logo_sc.png" alt="IEEE SC Logo" /></a>
+            <a href="#"><img src="assets/icons/100 YRS.png" alt="100 YRS Logo" /></a>
+        </div>
+
+        <!-- Mobile Navigation (visible ≤992px) -->
+        <header>
+            <nav class="ave-nav">
+                <button type="button" class="logo-icon" id="aveScrollTop" aria-label="Scroll to top" title="Scroll to top">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--avng-iron-gold)"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 18V8"></path>
+                        <path d="M8 12l4-4 4 4"></path>
+                    </svg>
+                </button>
+                <p class="menu-text">MENU</p>
+                <button class="ave-hamburger" aria-label="Toggle menu" id="aveMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </header>
 
         <section class="events">
             <!-- Technical Events -->
@@ -375,8 +529,8 @@
                         <span class="comic-badge">THE ARENA</span>
 
                         <h1 class="hero-title">
-                            <span>T</span><span>E</span><span>C</span><span>H</span><span>N</span><span>I</span><span>C</span><span>A</span><span>L</span><span>&nbsp;</span>
-                            <span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span>
+                            <span class="hero-word"><span>T</span><span>E</span><span>C</span><span>H</span><span>N</span><span>I</span><span>C</span><span>A</span><span>L</span></span>
+                            <span class="hero-word"><span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span></span>
                         </h1>
 
                         <p>Suit Up. Build. Innovate.</p>
@@ -592,6 +746,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_1"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -629,6 +784,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_1').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -847,6 +1003,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_2"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -884,6 +1041,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_2').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -1105,6 +1263,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_3"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -1142,6 +1301,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_3').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -1350,6 +1510,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_4"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -1387,6 +1548,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_4').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -1417,8 +1579,8 @@
                         <span class="comic-badge nontech-badge">CREATIVE CLASH</span>
                         <div class="hero-text">
                             <h1 class="hero-title1">
-                                <span>N</span><span>O</span><span>N</span><span>-</span><span>T</span><span>E</span><span>C</span><span>H</span><span>N</span><span>I</span><span>C</span><span>A</span><span>L</span><span>&nbsp;</span>
-                                <span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span>
+                                <span class="hero-word"><span>N</span><span>O</span><span>N</span><span>-</span><span>T</span><span>E</span><span>C</span><span>H</span><span>N</span><span>I</span><span>C</span><span>A</span><span>L</span></span>
+                                <span class="hero-word"><span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span></span>
                             </h1>
 
                             <p>Compete. Create. Celebrate.</p>
@@ -1545,7 +1707,7 @@
                                                                 communication, and teamwork to present a well-supported
                                                                 verdict under time pressure.</p>
                                                             <h3 style="text-align:center;">ROUND 1</h3>
-                                                            <h6 style="text-align:center;">CASE ZERO : THE FINAL VERDICT
+                                                            <h6 style="text-align:center;">THE 	HIDDEN TRAIL
                                                             </h6>
                                                             <p class="desc">Level 1 Case file analysis-objective is to
                                                                 analyze the information, identify misleading or false
@@ -1559,8 +1721,7 @@
                                                                 other crime scene props, along with a few red herrings
                                                             </p>
                                                             <h3 style="text-align:center;">ROUND 2</h3>
-                                                            <h6 style="text-align:center;">MYSTERY VOYAGE – Unveil the
-                                                                truth</h6>
+                                                            <h6 style="text-align:center;">THE FINAL RECKONING</h6>
                                                             <p class="desc">Teams receive the final confidential case
                                                                 file. By combining the information gathered in Round 1
                                                                 with the new evidence, witness statements, timeline, and
@@ -1632,6 +1793,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_5"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -1647,6 +1809,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_5').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -1867,6 +2030,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_6"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -1882,6 +2046,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_6').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -1940,7 +2105,7 @@
                                         <div class="card my-5" style="border: 0;">
                                             <div class="pic">
                                                 <img class="eimg"
-                                                    src="assets\Icons_Srishti24_img\ICONS FOR WEBSITE SRiSHTi\Non Technical\NONTECH2_IMG2.jpg"
+                                                    src="assets\Icons_Srishti24_img\ICONS FOR WEBSITE SRiSHTi\Non Technical\NONTECH2_IMG1.png"
                                                     alt="MYSTERY VOYAGE – Unveil the truth">
                                                 <div class="texture-overlay"></div>
                                             </div>
@@ -2102,6 +2267,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_7"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -2117,6 +2283,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_7').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -2340,6 +2507,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_8"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -2355,6 +2523,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_8').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -2385,8 +2554,8 @@
                         <span class="comic-badge gaming-badge">BATTLEGROUND</span>
                         <div class="hero-text">
                             <h1 class="hero-title1">
-                                <span>G</span><span>A</span><span>M</span><span>I</span><span>N</span><span>G</span><span>&nbsp;</span>
-                                <span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span>
+                                <span class="hero-word"><span>G</span><span>A</span><span>M</span><span>I</span><span>N</span><span>G</span></span>
+                                <span class="hero-word"><span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span></span>
                             </h1>
 
                             <p>Play. Conquer. Dominate.</p>
@@ -2553,7 +2722,7 @@
                                                                 the Marvel Royale Champion.</p>
                                                             <h3 style="text-align:center; margin-top:20px;"><B>VENUE</B>
                                                             </h3>
-                                                            <p class="desc" style="text-align:center;">EG HALL</p>
+                                                            <p class="desc" style="text-align:center;">J411,J413</p>
                                                         </div>
                                                     </div>
                                                     <div class="dossier-section-block">
@@ -2633,6 +2802,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_9"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -2709,6 +2879,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_9').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -2922,6 +3093,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_10"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -2997,6 +3169,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_10').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -3214,6 +3387,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             id="btn_11"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                                 <div class="dossier-tab-pane" data-pane="rules">
@@ -3286,6 +3460,7 @@
                                                     <center class="reg-btn">
                                                         <button type="button" class="submitBtn"
                                                             onclick="$('#btn_11').click()"><b>Register</b></button>
+                                                        <button type="button" class="mobile-close-btn modal-close"><b>Close</b></button>
                                                     </center>
                                                 </div>
                                             </div>
@@ -3364,6 +3539,134 @@
 
             <!-- Cinematic atmosphere engine — ONLY linked from event.html -->
             <script src="js/cinematic-effects.js" defer></script>
+
+    <!-- Mobile Navigation Overlay (visible ≤992px) -->
+    <div class="ave-menu-overlay" id="aveMenu" aria-hidden="true">
+        <div class="ave-menu-card" role="dialog" aria-label="Navigation menu">
+            <button class="ave-menu-close" id="aveMenuClose" aria-label="Close menu">&times;</button>
+            <nav class="ave-menu-list">
+                <a href="register.html">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        </svg>
+                    </span>Register
+                </a>
+                <a href="home.html">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9 22 9 12 15 12 15 22" />
+                        </svg>
+                    </span>Home
+                </a>
+                <a href="event.html" class="active">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </span>Events
+                </a>
+                <a href="workshop.html#workshop">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </span>Workshop
+                </a>
+                <a href="workshop.html#paperpresentation">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                    </span>Paper Presentation
+                </a>
+                <a href="workshop.html#flagship">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="13 17 18 12 13 7" />
+                            <polyline points="6 17 11 12 6 7" />
+                        </svg>
+                    </span>Flagship
+                </a>
+                <a href="home.html#contact">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </span>Contact
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script src="js/desktop-nav.js"></script>
+
+    <!-- Mobile nav interaction (hamburger toggle + scroll-to-top) -->
+    <script>
+    (function () {
+        var toggle = document.getElementById('aveMenuToggle');
+        var overlay = document.getElementById('aveMenu');
+        var closeBtn = document.getElementById('aveMenuClose');
+        var scrollTop = document.getElementById('aveScrollTop');
+
+        function openMenu() {
+            if (overlay) {
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('ave-menu-open');
+            }
+        }
+        function closeMenu() {
+            if (overlay) {
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('ave-menu-open');
+            }
+        }
+
+        if (toggle) toggle.addEventListener('click', function () {
+            if (overlay && overlay.classList.contains('is-open')) closeMenu();
+            else openMenu();
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeMenu();
+        });
+        if (scrollTop) scrollTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Close menu when a link inside is clicked
+        if (overlay) {
+            overlay.querySelectorAll('.ave-menu-list a').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+        }
+
+        // Inject mobile-only Close buttons into all reg-btn centers that don't already have one
+        document.querySelectorAll('.reg-btn').forEach(function (regBtn) {
+            if (!regBtn.querySelector('.mobile-close-btn')) {
+                var closeButton = document.createElement('button');
+                closeButton.type = 'button';
+                closeButton.className = 'mobile-close-btn modal-close';
+                closeButton.innerHTML = '<b>Close</b>';
+                regBtn.appendChild(closeButton);
+            }
+        });
+    })();
+    </script>
 </body>
 
 </html>

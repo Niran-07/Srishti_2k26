@@ -4809,7 +4809,31 @@ h4 {
 }
 
 /* Mobile Responsive Fine-tuning */
+/* --- Mobile Responsive Optimizations for Event Page --- */
 @media (max-width: 768px) {
+  .event-hero {
+    padding: 60px 15px 30px 15px !important;
+  }
+  .event-hero-title, .wheader-title, .header-title {
+    font-size: 2.0rem !important;
+    letter-spacing: 3px !important;
+    text-align: center !important;
+  }
+  .events-grid, .event-container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .event-card {
+    max-width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+  .event-card-img {
+    height: 200px !important;
+  }
+  .event-card-body {
+    padding: 16px !important;
+  }
+
   .hero-bg-glow {
     width: 180%;
     height: 180%;
