@@ -518,49 +518,42 @@ input:focus {
    RESPONSIVE
 ───────────────────────────────────────────────────────── */
 @media (max-width: 880px) {
-  .page-wrapper { flex-direction: column; }
+  .page-wrapper {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Hide the intro/hero section completely on mobile —
+     only the login/forgot-password form is shown */
   .left-panel {
-    margin: 2.2rem 1rem 0 1rem;
-    min-height: auto; max-height: none;
-    border-radius: 20px;
-    padding: 2.2rem 1.8rem;
+    display: none;
   }
-  .left-panel .grid-overlay { border-radius: 18px; }
-  .hero-title { font-size: 2.3rem; }
+
+  /* Let the form panel fill the full mobile width */
   .right-panel {
-    flex: none;
+    order: 1;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
     padding: 2.2rem 1.5rem;
+    box-sizing: border-box;
   }
+
   .form-container { max-width: 100%; }
 }
 
-@media (max-width: 576px) {
-  .page-wrapper {
-    padding: 10px;
-    gap: 15px;
-  }
-  .left-panel {
-    margin: 1rem 0.5rem 0 0.5rem;
-    padding: 1.5rem 1.2rem;
-  }
-  .hero-title {
-    font-size: 1.8rem;
-  }
-  .hero-desc {
-    font-size: 0.85rem;
-  }
+@media (max-width: 520px) {
+  /* .left-panel already hidden via the 880px breakpoint above */
+
   .right-panel {
     padding: 1.5rem 1rem;
   }
-  .form-container header h1 {
-    font-size: 1.8rem;
+
+  .form-container {
+    padding: 1.6rem 1.2rem;
   }
-  .form-group input {
-    font-size: 0.9rem;
-    padding: 12px 14px;
-  }
-  .btn-submit, .btn-primary {
-    padding: 12px 20px;
-    font-size: 0.9rem;
+
+  header h1 {
+    font-size: 2rem;
   }
 }

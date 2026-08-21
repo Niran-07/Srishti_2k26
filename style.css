@@ -917,32 +917,36 @@ input:checked+.slider::before {
 @media (max-width: 880px) {
   .page-wrapper {
     flex-direction: column;
+    overflow-x: hidden;
   }
 
+  /* Hide the intro/hero section completely on mobile */
   .left-panel {
-    position: relative;
-    min-height: auto;
-    max-height: none;
-    flex: none;
-    padding: 2.2rem 1.8rem;
+    display: none;
   }
 
-  .left-content {
-    height: auto;
-    max-height: none;
-  }
-
-  .hero-title {
-    font-size: 2.5rem;
-  }
-
+  /* Let the registration form fill the full mobile width */
   .right-panel {
-    flex: none;
+    order: 1;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
     padding: 2.2rem 1.5rem;
+    box-sizing: border-box;
   }
 }
 
 @media (max-width: 520px) {
+  /* left-panel already hidden via 880px breakpoint */
+
+  .right-panel {
+    padding: 1.5rem 1rem;
+  }
+
+  .form-container {
+    padding: 1.4rem 1.1rem;
+  }
+
   .form-grid {
     grid-template-columns: 1fr;
   }
@@ -953,10 +957,6 @@ input:checked+.slider::before {
 
   header h1 {
     font-size: 1.8rem;
-  }
-
-  .hero-title {
-    font-size: 2rem;
   }
 }
 
